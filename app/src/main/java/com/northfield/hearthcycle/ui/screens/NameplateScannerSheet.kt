@@ -195,11 +195,13 @@ private fun CameraCaptureSection(
     if (hasCameraPermission && cameraAvailable) {
         val previewView = remember { PreviewView(context) }
         DisposableEffect(lifecycleOwner) {
+            var boundProvider: ProcessCameraProvider? = null
             val future = ProcessCameraProvider.getInstance(context)
             future.addListener(
                 {
                     runCatching {
                         val provider = future.get()
+                        boundProvider = provider
                         val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
                         val capture = ImageCapture.Builder().build()
                         provider.unbindAll()
@@ -211,7 +213,7 @@ private fun CameraCaptureSection(
                 },
                 ContextCompat.getMainExecutor(context),
             )
-            onDispose { runCatching { future.get().unbindAll() } }
+            onDispose { boundProvider?.unbindAll() }
         }
 
         Box(modifier = Modifier.fillMaxWidth().height(180.dp)) {
