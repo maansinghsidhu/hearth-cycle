@@ -49,14 +49,16 @@ object MaintenanceNotifier {
     }
 
     fun scheduleDailyChecks(context: Context) {
-        val request =
-            PeriodicWorkRequestBuilder<ReminderCheckWorker>(24, TimeUnit.HOURS)
-                .build()
-        WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork(
-            WORK_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
-            request,
-        )
+        runCatching {
+            val request =
+                PeriodicWorkRequestBuilder<ReminderCheckWorker>(24, TimeUnit.HOURS)
+                    .build()
+            WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork(
+                WORK_NAME,
+                ExistingPeriodicWorkPolicy.KEEP,
+                request,
+            )
+        }
     }
 
     fun postTaskReminder(

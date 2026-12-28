@@ -9,13 +9,16 @@ object CsvCodec {
     const val MAX_IMPORT_BYTES = 2 * 1024 * 1024
     const val MAX_IMPORT_RECORDS = 2000
 
-    private val formulaPrefixes = setOf('=', '+', '-', '@', '\t', '\r')
+    private val trimmedFormulaPrefixes = setOf('=', '+', '-', '@')
+    private val leadingControlPrefixes = setOf('\t', '\r')
 
     fun sanitizeCell(raw: String): String {
-        val trimmedStart = raw.trimStart()
-        val firstChar = trimmedStart.firstOrNull()
+        val rawFirst = raw.firstOrNull()
+        val trimmedFirst = raw.trimStart().firstOrNull()
         val neutralized =
-            if (firstChar != null && firstChar in formulaPrefixes) {
+            if ((rawFirst != null && rawFirst in leadingControlPrefixes) ||
+                (trimmedFirst != null && trimmedFirst in trimmedFormulaPrefixes)
+            ) {
                 "'$raw"
             } else {
                 raw
