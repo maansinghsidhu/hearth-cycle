@@ -1,0 +1,6 @@
+Lanzamiento inicial de HearthCycle v1.0.0:
+- Esfera de cuidado estacional interactiva y lista de control de mantenimiento por zonas
+- Medidores de vida útil restante para HVAC, varilla de ánodo, tejado y bomba de achique
+- Notificaciones locales accionables ("Marcar Hecho" / "Posponer 7d") y widget Glance
+- Carpeta de serie de electrodomésticos con portabilidad CSV/JSON
+- Opcional Pro: escáner de placa Gemini 2.5 Flash, sincronización en la nube, dosier en PDF y pronóstico CapEx

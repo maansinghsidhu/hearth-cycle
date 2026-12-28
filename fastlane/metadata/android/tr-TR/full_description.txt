@@ -1,0 +1,16 @@
+Evinizdeki her sistemin pahalı abonelikler veya kayıp kayıtlar olmadan sorunsuz çalışmasını sağlayın. HearthCycle; mevsimsel bakım takvimi, HVAC ve su ısıtıcısı ömür sayaçları ile cihaz seri numarası klasörünü birleştiren çevrimdışı öncelikli bir ev sahibi almanak uygulamasıdır.
+
+TEMEL ÖZELLİKLER
+• Mevsimsel Bakım Çarkı ve Sistem Bölgesi Kontrol Listesi: HVAC ve Hava, Tesisat ve Su, Çatı ve Dış Cephe ile Elektrik ve Güvenlik kategorilerindeki İlkbahar, Yaz, Sonbahar ve Kış görevlerini takip edin.
+• Eyleme Geçirilebilir Filtre ve Parça Hatırlatıcıları: Yerel bildirimler, tam parça ölçülerini (örn. 16x25x1 MERV 11) ve anında "Tamamlandı İşaretle" / "7 Gün Ertele" düğmelerini içerir.
+• Ekipman Kalan Faydalı Ömür (RUL) Göstergeleri: Fırınız, su ısıtıcısı anot çubuğu, çatınız ve sintine pompanız için yaşı, sağlık bantlarını ve tahmini değişim yıllarını izleyin.
+• Cihaz Şartname Klasörü ve Kilitsiz Dışa Aktarımlar: Model numaralarını, seri numaralarını, garanti notlarını saklayın ve istediğiniz zaman taşınabilir CSV veya JSON yedekleri dışa aktarın.
+• Glance Ana Ekran Widget&#39;ı: Sıradaki 3 ev işinizi bir bakışta görün.
+
+HEARTHCYCLE PRO (İSTEĞE BAĞLI)
+• Gemini 2.5 Flash İsim Plakası Tarayıcı: Fırın, su ısıtıcısı veya sigorta kutusu etiketine kameranızı doğrultarak marka, model, seri numarası ve filtre özelliklerini çıkarın.
+• Çoklu Mülk Hanehalkı Bulut Senkronizasyonu: Birden fazla evi cihazlar arasında güvenle senkronize edin.
+• Alıcı/Satış PDF Dosyası ve 10 Yıllık CapEx Tahmini: Ev sigortası veya yeniden satış için temiz bir servis dosyası oluşturun.
+
+GİZLİLİK ÖNCELİKLİ
+Temel özellikler sıfır reklam ve sıfır zorunlu üyelikle %100 çevrimdışı çalışır.

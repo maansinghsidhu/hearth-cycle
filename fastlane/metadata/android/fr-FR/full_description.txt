@@ -1,0 +1,16 @@
+Gardez chaque système de votre maison en parfait état sans abonnements coûteux ni registres perdus. HearthCycle est un almanach de propriétaire axé sur le mode hors ligne, combinant un calendrier de maintenance saisonnier, des minuteurs de durée de vie pour le chauffage et l'eau chaude, ainsi qu'un classeur de numéros de série d'appareils.
+
+CARACTÉRISTIQUES PRINCIPALES
+• Cadran d'Entretien Saisonnier & Liste par Zones : Alternez entre les tâches de Printemps, Été, Automne et Hiver organisées par Climat & Air, Plomberie & Eau, Toiture & Extérieur, et Électricité & Sécurité.
+• Rappels de Filtres & Pièces Actionnables : Les notifications locales incluent les dimensions exactes (ex. 16x25x1 MERV 11) avec boutons instantanés "Marquer Fait" et "Reporter 7j".
+• Jauges de Durée de Vie Utile Restante (RUL) : Suivez l'âge, l'état et l'année de remplacement estimée de votre chaudière, de l'anode de votre chauffe-eau, de votre toiture et de votre pompe de relevage.
+• Classeur d'Appareils & Exportation Sans Enfermement : Stockez numéros de modèle, de série, notes de garantie et exportez des sauvegardes portables CSV ou JSON à tout moment.
+• Widget d'Écran d'Accueil Glance : Affichez vos 3 prochaines corvées domestiques en un coup d'œil.
+
+HEARTHCYCLE PRO (OPTIONNEL)
+• Scanner de Plaque Gemini 2.5 Flash : Pointez votre caméra vers l'autocollant d'un équipement pour extraire marque, modèle, numéro de série et spécifications de filtres.
+• Synchronisation Cloud Multi-Propriétés : Synchronisez plusieurs foyers en toute sécurité entre vos appareils.
+• Dossier de Service PDF pour Acheteur/Revente & Prévision CapEx 10 Ans : Générez un dossier propre pour l'assurance ou la revente.
+
+CONFIDENTIALITÉ AVANT TOUT
+Les fonctionnalités principales fonctionnent à 100 % hors ligne, sans publicité ni inscription obligatoire.

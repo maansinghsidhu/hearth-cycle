@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HearthCycle</string>
+    <string name="app_tagline">शिल्पकार गृह स्वामी पंचांग</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">पंचांग</string>
+    <string name="nav_systems">प्रणालियाँ</string>
+    <string name="nav_binder">बाइंडर</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_pro_badge">प्रो</string>
+    <string name="action_upgrade">अपग्रेड करें</string>
+    <string name="action_add_task">कार्य जोड़ें</string>
+    <string name="action_add_system">प्रणाली जोड़ें</string>
+    <string name="action_scan_plate">नेमप्लेट स्कैन करें</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">बसंत</string>
+    <string name="season_summer">ग्रीष्म</string>
+    <string name="season_autumn">शरद</string>
+    <string name="season_winter">शीत</string>
+    <string name="season_wheel_title">मौसमी देखभाल चक्र</string>
+    <string name="season_tasks_remaining">%1$d कार्य शेष</string>
+    <string name="season_completion_pct">%1$d%% पूर्ण</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">सभी क्षेत्र</string>
+    <string name="zone_hvac">एचवीएसी और वायु</string>
+    <string name="zone_plumbing">प्लंबिंग और जल</string>
+    <string name="zone_exterior">छत और बाहरी भाग</string>
+    <string name="zone_safety">विद्युत और सुरक्षा</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">पूर्ण चिह्नित करें</string>
+    <string name="task_snooze_7d">7 दिन टालें</string>
+    <string name="task_due_today">आज देय है</string>
+    <string name="task_overdue_days">%1$d दिन विलंबित</string>
+    <string name="task_due_in_days">%1$d दिन में</string>
+    <string name="task_every_months">हर %1$d माह</string>
+    <string name="task_empty_title">इस मौसम और क्षेत्र में कोई कार्य नहीं</string>
+    <string name="task_empty_body">अन्य घरेलू कार्यों का निरीक्षण करने के लिए एक आवर्ती चेक जोड़ें या अपना मौसमी डायल बदलें।</string>
+    <string name="task_completed_toast">कार्य दर्ज किया गया और अगली देय तिथि बढ़ाई गई</string>
+    <string name="task_snoozed_toast">कार्य 7 दिनों के लिए टाला गया</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">उपकरण जीवनकाल और टाइमर</string>
+    <string name="systems_header_subtitle">शेष उपयोगी जीवन वक्र और उपभोग्य अंतराल</string>
+    <string name="systems_rul_percent">%1$d%% जीवन शेष</string>
+    <string name="systems_replace_est">अनुमानित प्रतिस्थापन %1$d</string>
+    <string name="systems_log_service">सेवा दर्ज करें</string>
+    <string name="systems_consumable_label">उपभोग्य विनिर्देश</string>
+    <string name="systems_health_good">स्वस्थ</string>
+    <string name="systems_health_watch">आगे की योजना बनाएं</string>
+    <string name="systems_health_urgent">शीघ्र बदलें</string>
+    <string name="systems_capex_title">पूंजीगत व्यय प्रतिस्थापन पूर्वानुमान</string>
+    <string name="systems_capex_pro_hint">बहु-संपत्ति 10-वर्षीय रिज़र्व अनुमान (प्रो)</string>
+    <string name="systems_empty_title">अभी तक कोई घरेलू प्रणाली ट्रैक नहीं की गई है</string>
+    <string name="systems_empty_body">जीवनकाल वक्रों की निगरानी के लिए अपना फर्नेस, वाटर हीटर, छत, या संप पंप जोड़ें।</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">उपकरण और विनिर्देश बाइंडर</string>
+    <string name="binder_search_hint">मेक, मॉडल, सीरियल खोजें, या फ़िल्टर करें…</string>
+    <string name="binder_export_csv">सीएसवी निर्यात करें</string>
+    <string name="binder_export_json">जेएसओएन निर्यात करें</string>
+    <string name="binder_export_pdf">पीडीएफ डोजियर</string>
+    <string name="binder_import_json">बैकअप आयात करें</string>
+    <string name="binder_model_label">मॉडल</string>
+    <string name="binder_serial_label">सीरियल</string>
+    <string name="binder_installed_label">स्थापित</string>
+    <string name="binder_warranty_label">वारंटी</string>
+    <string name="binder_empty_title">कोई मेल खाने वाले उपकरण नहीं</string>
+    <string name="binder_empty_body">उपकरण रेटिंग प्लेट स्कैन करें या अपना पहला सिस्टम विनिर्देश जोड़ें।</string>
+    <string name="export_success">निर्यात फ़ाइल साझा करने के लिए तैयार है</string>
+    <string name="export_pro_only">पीडीएफ होम डोजियर एक HearthCycle Pro सुविधा है</string>
+    <string name="import_success">%1$d प्रणालियाँ और %2$d कार्य पुनर्स्थापित किए गए</string>
+    <string name="import_error">बैकअप फ़ाइल नहीं पढ़ी जा सकी (अमान्य प्रारूप या आकार सीमा)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">रेटिंग-प्लेट स्पेक स्कैनर</string>
+    <string name="scanner_subtitle">फर्नेस, वाटर हीटर, या ब्रेकर स्टिकर पर इंगित करें — जेमिनी 2.5 फ्लैश मेक, मॉडल, सीरियल और फ़िल्टर विनिर्देश निकालता है।</string>
+    <string name="scanner_capture">कैप्चर करें और निकालें</string>
+    <string name="scanner_pick_photo">फ़ोटो चुनें</string>
+    <string name="scanner_sample_plate">नमूना प्लेट चलाएं</string>
+    <string name="scanner_permission_needed">कैमरा अनुमति लाइव प्लेट पूर्वावलोकन सक्षम करती है, या नीचे एक फ़ोटो चुनें / नमूना निष्कर्षण चलाएं।</string>
+    <string name="scanner_grant_camera">कैमरा सक्षम करें</string>
+    <string name="scanner_analyzing">नेमप्लेट विनिर्देश पढ़े जा रहे हैं…</string>
+    <string name="scanner_save_to_binder">बाइंडर में सहेजें</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash लाइव</string>
+    <string name="scanner_mode_offline">ऑफ़लाइन स्पेक पूर्वावलोकन</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">नया रखरखाव कार्य</string>
+    <string name="editor_edit_task">रखरखाव कार्य संपादित करें</string>
+    <string name="editor_task_title">कार्य शीर्षक</string>
+    <string name="editor_task_spec">उपभोग्य या भाग विनिर्देश (उदा. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">अंतराल (माह)</string>
+    <string name="editor_save">सहेजें</string>
+    <string name="editor_cancel">रद्द करें</string>
+    <string name="editor_delete">हटाएं</string>
+    <string name="editor_new_system">घरेलू प्रणाली जोड़ें</string>
+    <string name="editor_system_name">सिस्टम का नाम</string>
+    <string name="editor_system_make">निर्माता / मेक</string>
+    <string name="editor_system_model">मॉडल नंबर</string>
+    <string name="editor_system_serial">सीरियल नंबर</string>
+    <string name="editor_system_install_year">स्थापना वर्ष</string>
+    <string name="editor_system_lifespan">अपेक्षित जीवनकाल (वर्ष)</string>
+    <string name="editor_system_cost">अनुमानित प्रतिस्थापन लागत ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">एआई नेमप्लेट ओसीआर, क्लाउड सिंक और खरीदार डोजियर के साथ हर घर में पुनर्विक्रय मूल्य की रक्षा करें।</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash उपकरण रेटिंग-प्लेट और फ़िल्टर स्कैनर</string>
+    <string name="paywall_feat_multi">असीमित संपत्तियां और household सदस्य क्लाउड सिंक</string>
+    <string name="paywall_feat_pdf">ब्रांडेड खरीदार/पुनर्विक्रय पीडीएफ होम सर्विस डोजियर निर्यात</string>
+    <string name="paywall_feat_capex">10-वर्षीय पूंजीगत व्यय प्रतिस्थापन पूर्वानुमान और लागत बहीखाता</string>
+    <string name="paywall_plan_monthly">मासिक</string>
+    <string name="paywall_plan_yearly">वार्षिक (सर्वोत्तम मूल्य)</string>
+    <string name="paywall_plan_lifetime">आजीवन अनलॉक</string>
+    <string name="paywall_cta_subscribe">जारी रखें</string>
+    <string name="paywall_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_active">HearthCycle Pro सक्रिय है</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">पंचांग सेटिंग्स</string>
+    <string name="settings_property_section">सक्रिय संपत्ति</string>
+    <string name="settings_add_property">संपत्ति जोड़ें</string>
+    <string name="settings_property_name_hint">संपत्ति का नाम (उदा. लेक केबिन)</string>
+    <string name="settings_notifications_title">रखरखाव अनुस्मारक</string>
+    <string name="settings_notifications_desc">पूर्ण चिह्नित करें और 7 दिन टालें बटनों के साथ कार्रवाई योग्य अनुस्मारक पोस्ट करें</string>
+    <string name="settings_test_notification">परीक्षण अनुस्मारक भेजें</string>
+    <string name="settings_dynamic_color_title">मटेरियल यू गतिशील रंग</string>
+    <string name="settings_dynamic_color_desc">शिल्पकार टेराकोटा के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_cloud_section">वैकल्पिक घरेलू क्लाउड सिंक</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sync_now">अभी सिंक करें</string>
+    <string name="settings_pro_preview_title">प्रो पूर्वावलोकन (QA / ऑफ़लाइन परीक्षण)</string>
+    <string name="settings_pro_preview_desc">प्ले स्टोर बिलिंग के बिना परीक्षण के लिए स्थानीय रूप से प्रो दृश्य अनलॉक करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_close">हो गया</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">मौसमी रखरखाव अनुस्मारक</string>
+    <string name="notif_channel_desc">देय घरेलू फ़िल्टर, एनोड और मौसमी जांच के लिए अलर्ट</string>
+    <string name="notif_title_due">गृह जांच देय: %1$s</string>
+    <string name="notif_body_spec">विशिष्टता: %1$s</string>
+    <string name="widget_name">HearthCycle अगले कार्य</string>
+    <string name="widget_description">आपके अगले 3 आगामी घर रखरखाव कार्य दिखाता है</string>
+    <string name="widget_empty">सभी मौसमी कार्य अद्यतन हैं</string>
+</resources>

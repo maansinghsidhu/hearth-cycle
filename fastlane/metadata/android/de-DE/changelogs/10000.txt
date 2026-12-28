@@ -1,0 +1,6 @@
+Erste Veröffentlichung von HearthCycle v1.0.0:
+- Interaktives saisonales Pflege-Rad & Zonen-Checkliste
+- Restlebensdauer-Anzeigen für Heizung, Opferanode, Dach und Pumpe
+- Interaktive Benachrichtigungen ("Erledigt" / "7T pausieren") & Glance-Widget
+- Geräteordner mit CSV/JSON-Export
+- Optional Pro: Gemini 2.5 Flash Typenschild-Scanner, Cloud-Sync, PDF-Dossier & CapEx-Prognose

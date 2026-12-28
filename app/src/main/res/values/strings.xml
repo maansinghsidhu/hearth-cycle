@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HearthCycle</string>
+    <string name="app_tagline">Craftsman Homeowner Almanac</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanac</string>
+    <string name="nav_systems">Systems</string>
+    <string name="nav_binder">Binder</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Upgrade</string>
+    <string name="action_add_task">Add Task</string>
+    <string name="action_add_system">Add System</string>
+    <string name="action_scan_plate">Scan Nameplate</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Spring</string>
+    <string name="season_summer">Summer</string>
+    <string name="season_autumn">Autumn</string>
+    <string name="season_winter">Winter</string>
+    <string name="season_wheel_title">Seasonal Care Dial</string>
+    <string name="season_tasks_remaining">%1$d due</string>
+    <string name="season_completion_pct">%1$d%% complete</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">All Zones</string>
+    <string name="zone_hvac">HVAC &amp; Air</string>
+    <string name="zone_plumbing">Plumbing &amp; Water</string>
+    <string name="zone_exterior">Roof &amp; Exterior</string>
+    <string name="zone_safety">Electrical &amp; Safety</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Mark Done</string>
+    <string name="task_snooze_7d">Snooze 7d</string>
+    <string name="task_due_today">Due today</string>
+    <string name="task_overdue_days">%1$d d overdue</string>
+    <string name="task_due_in_days">In %1$d d</string>
+    <string name="task_every_months">Every %1$d mo</string>
+    <string name="task_empty_title">No tasks in this season and zone</string>
+    <string name="task_empty_body">Add a recurring check or switch your seasonal dial to inspect other home chores.</string>
+    <string name="task_completed_toast">Logged task and advanced next due date</string>
+    <string name="task_snoozed_toast">Snoozed task by 7 days</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Equipment Lifespan &amp; Timers</string>
+    <string name="systems_header_subtitle">Remaining useful life curves and consumable intervals</string>
+    <string name="systems_rul_percent">%1$d%% life left</string>
+    <string name="systems_replace_est">Est. replace %1$d</string>
+    <string name="systems_log_service">Log Service</string>
+    <string name="systems_consumable_label">Consumable Spec</string>
+    <string name="systems_health_good">Healthy</string>
+    <string name="systems_health_watch">Plan Ahead</string>
+    <string name="systems_health_urgent">Replace Soon</string>
+    <string name="systems_capex_title">CapEx Replacement Forecast</string>
+    <string name="systems_capex_pro_hint">Multi-property 10-year reserve projection (Pro)</string>
+    <string name="systems_empty_title">No home systems tracked yet</string>
+    <string name="systems_empty_body">Add your furnace, water heater, roof, or sump pump to monitor lifespan curves.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Appliance &amp; Spec Binder</string>
+    <string name="binder_search_hint">Search make, model, serial, or filter…</string>
+    <string name="binder_export_csv">Export CSV</string>
+    <string name="binder_export_json">Export JSON</string>
+    <string name="binder_export_pdf">PDF Dossier</string>
+    <string name="binder_import_json">Import Backup</string>
+    <string name="binder_model_label">Model</string>
+    <string name="binder_serial_label">Serial</string>
+    <string name="binder_installed_label">Installed</string>
+    <string name="binder_warranty_label">Warranty</string>
+    <string name="binder_empty_title">No matching appliances</string>
+    <string name="binder_empty_body">Scan an appliance rating plate or add your first system specification.</string>
+    <string name="export_success">Prepared export file ready to share</string>
+    <string name="export_pro_only">PDF Home Dossier is a HearthCycle Pro feature</string>
+    <string name="import_success">Restored %1$d systems and %2$d tasks</string>
+    <string name="import_error">Could not read backup file (invalid format or size limit)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Rating-Plate Spec Scanner</string>
+    <string name="scanner_subtitle">Point at furnace, water heater, or breaker sticker — Gemini 2.5 Flash extracts make, model, serial &amp; filter specs.</string>
+    <string name="scanner_capture">Capture &amp; Extract</string>
+    <string name="scanner_pick_photo">Pick Photo</string>
+    <string name="scanner_sample_plate">Run Sample Plate</string>
+    <string name="scanner_permission_needed">Camera permission enables live plate preview, or pick a photo / run sample extraction below.</string>
+    <string name="scanner_grant_camera">Enable Camera</string>
+    <string name="scanner_analyzing">Reading nameplate specs…</string>
+    <string name="scanner_save_to_binder">Save to Binder</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash Live</string>
+    <string name="scanner_mode_offline">Offline Spec Preview</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">New Maintenance Task</string>
+    <string name="editor_edit_task">Edit Maintenance Task</string>
+    <string name="editor_task_title">Task title</string>
+    <string name="editor_task_spec">Consumable or part spec (e.g. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Interval (months)</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_cancel">Cancel</string>
+    <string name="editor_delete">Delete</string>
+    <string name="editor_new_system">Add Home System</string>
+    <string name="editor_system_name">System name</string>
+    <string name="editor_system_make">Manufacturer / Make</string>
+    <string name="editor_system_model">Model number</string>
+    <string name="editor_system_serial">Serial number</string>
+    <string name="editor_system_install_year">Install year</string>
+    <string name="editor_system_lifespan">Expected lifespan (years)</string>
+    <string name="editor_system_cost">Est. replacement cost ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">Protect resale value across every home with AI nameplate OCR, cloud sync, and buyer dossiers.</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash appliance rating-plate &amp; filter scanner</string>
+    <string name="paywall_feat_multi">Unlimited properties &amp; household member cloud sync</string>
+    <string name="paywall_feat_pdf">Branded Buyer/Resale PDF Home Service Dossier export</string>
+    <string name="paywall_feat_capex">10-year CapEx replacement forecast &amp; cost ledger</string>
+    <string name="paywall_plan_monthly">Monthly</string>
+    <string name="paywall_plan_yearly">Annual (Best Value)</string>
+    <string name="paywall_plan_lifetime">Lifetime Unlock</string>
+    <string name="paywall_cta_subscribe">Continue</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_active">HearthCycle Pro is active</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Almanac Settings</string>
+    <string name="settings_property_section">Active Property</string>
+    <string name="settings_add_property">Add Property</string>
+    <string name="settings_property_name_hint">Property name (e.g. Lake Cabin)</string>
+    <string name="settings_notifications_title">Maintenance Reminders</string>
+    <string name="settings_notifications_desc">Post actionable reminders with Mark Done &amp; Snooze 7d buttons</string>
+    <string name="settings_test_notification">Send Test Reminder</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of Craftsman Terracotta</string>
+    <string name="settings_cloud_section">Optional Household Cloud Sync</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Now</string>
+    <string name="settings_pro_preview_title">Pro Preview (QA / Offline Test)</string>
+    <string name="settings_pro_preview_desc">Unlock Pro views locally for testing without Play Store billing</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_close">Done</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Seasonal Maintenance Reminders</string>
+    <string name="notif_channel_desc">Alerts for due home filters, anodes, and seasonal checks</string>
+    <string name="notif_title_due">Home Check Due: %1$s</string>
+    <string name="notif_body_spec">Spec: %1$s</string>
+    <string name="widget_name">HearthCycle Next Tasks</string>
+    <string name="widget_description">Shows your next 3 upcoming home maintenance tasks</string>
+    <string name="widget_empty">All seasonal chores are up to date</string>
+</resources>

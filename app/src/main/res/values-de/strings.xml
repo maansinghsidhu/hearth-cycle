@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Handwerklicher Hausbesitzer-Almanach</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanach</string>
+    <string name="nav_systems">Systeme</string>
+    <string name="nav_binder">Ordner</string>
+    <string name="action_settings">Einstellungen</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Upgrade</string>
+    <string name="action_add_task">Aufgabe hinzufügen</string>
+    <string name="action_add_system">System hinzufügen</string>
+    <string name="action_scan_plate">Typenschild scannen</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Frühling</string>
+    <string name="season_summer">Sommer</string>
+    <string name="season_autumn">Herbst</string>
+    <string name="season_winter">Winter</string>
+    <string name="season_wheel_title">Saisonales Pflege-Rad</string>
+    <string name="season_tasks_remaining">%1$d fällig</string>
+    <string name="season_completion_pct">%1$d%% abgeschlossen</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">Alle Zonen</string>
+    <string name="zone_hvac">Klima &amp; Luft</string>
+    <string name="zone_plumbing">Sanitär &amp; Wasser</string>
+    <string name="zone_exterior">Dach &amp; Außenbereich</string>
+    <string name="zone_safety">Elektrik &amp; Sicherheit</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Als erledigt markieren</string>
+    <string name="task_snooze_7d">7T pausieren</string>
+    <string name="task_due_today">Heute fällig</string>
+    <string name="task_overdue_days">%1$d T. überfällig</string>
+    <string name="task_due_in_days">In %1$d T.</string>
+    <string name="task_every_months">Alle %1$d Mo.</string>
+    <string name="task_empty_title">Keine Aufgaben in dieser Saison und Zone</string>
+    <string name="task_empty_body">Fügen Sie eine wiederkehrende Prüfung hinzu oder wechseln Sie das saisonale Rad, um andere Hausarbeiten zu inspizieren.</string>
+    <string name="task_completed_toast">Aufgabe protokolliert und nächsten Fälligkeitstermin verschoben</string>
+    <string name="task_snoozed_toast">Aufgabe um 7 Tage verschoben</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Gerätelebensdauer &amp; Timer</string>
+    <string name="systems_header_subtitle">Verbleibende Lebensdauer und Verbrauchsmaterial-Intervalle</string>
+    <string name="systems_rul_percent">%1$d%% Restlebensdauer</string>
+    <string name="systems_replace_est">Ersatz gesch. %1$d</string>
+    <string name="systems_log_service">Wartung protokollieren</string>
+    <string name="systems_consumable_label">Verbrauchsmaterial-Spezifikation</string>
+    <string name="systems_health_good">Gut</string>
+    <string name="systems_health_watch">Vorausplanen</string>
+    <string name="systems_health_urgent">Bald ersetzen</string>
+    <string name="systems_capex_title">CapEx-Ersatzprognose</string>
+    <string name="systems_capex_pro_hint">10-Jahres-Rücklagenprojektion für mehrere Immobilien (Pro)</string>
+    <string name="systems_empty_title">Noch keine Haussysteme erfasst</string>
+    <string name="systems_empty_body">Fügen Sie Ihre Heizung, Warmwasserbereiter, Ihr Dach oder Ihre Pumpe hinzu, um die Lebensdauer zu überwachen.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Geräte- &amp; Spezifikationsordner</string>
+    <string name="binder_search_hint">Marke, Modell, Seriennummer suchen oder filtern…</string>
+    <string name="binder_export_csv">CSV exportieren</string>
+    <string name="binder_export_json">JSON exportieren</string>
+    <string name="binder_export_pdf">PDF-Dossier</string>
+    <string name="binder_import_json">Backup importieren</string>
+    <string name="binder_model_label">Modell</string>
+    <string name="binder_serial_label">Seriennummer</string>
+    <string name="binder_installed_label">Installiert</string>
+    <string name="binder_warranty_label">Garantie</string>
+    <string name="binder_empty_title">Keine passenden Geräte</string>
+    <string name="binder_empty_body">Scannen Sie ein Typenschild oder fügen Sie Ihre erste Systemspezifikation hinzu.</string>
+    <string name="export_success">Exportdatei zum Teilen bereit</string>
+    <string name="export_pro_only">Das Haus-Dossier als PDF ist eine HearthCycle Pro-Funktion</string>
+    <string name="import_success">%1$d Systeme und %2$d Aufgaben wiederhergestellt</string>
+    <string name="import_error">Backup-Datei konnte nicht gelesen werden (ungültiges Format oder Größenlimit)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Typenschild-Scanner</string>
+    <string name="scanner_subtitle">Richten Sie die Kamera auf das Typenschild — Gemini 2.5 Flash extrahiert Marke, Modell, Seriennummer &amp; Filterspezifikationen.</string>
+    <string name="scanner_capture">Aufnehmen &amp; Extrahieren</string>
+    <string name="scanner_pick_photo">Foto auswählen</string>
+    <string name="scanner_sample_plate">Beispielschild testen</string>
+    <string name="scanner_permission_needed">Kameraberechtigung ermöglicht Live-Vorschau, oder wählen Sie unten ein Foto aus.</string>
+    <string name="scanner_grant_camera">Kamera aktivieren</string>
+    <string name="scanner_analyzing">Typenschild-Spezifikationen werden gelesen…</string>
+    <string name="scanner_save_to_binder">Im Ordner speichern</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash Live</string>
+    <string name="scanner_mode_offline">Offline-Vorschau</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">Neue Wartungsaufgabe</string>
+    <string name="editor_edit_task">Wartungsaufgabe bearbeiten</string>
+    <string name="editor_task_title">Aufgabentitel</string>
+    <string name="editor_task_spec">Teile- oder Filterspezifikation (z. B. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Intervall (Monate)</string>
+    <string name="editor_save">Speichern</string>
+    <string name="editor_cancel">Abbrechen</string>
+    <string name="editor_delete">Löschen</string>
+    <string name="editor_new_system">Haussystem hinzufügen</string>
+    <string name="editor_system_name">Systemname</string>
+    <string name="editor_system_make">Hersteller / Marke</string>
+    <string name="editor_system_model">Modellnummer</string>
+    <string name="editor_system_serial">Seriennummer</string>
+    <string name="editor_system_install_year">Installationsjahr</string>
+    <string name="editor_system_lifespan">Erwartete Lebensdauer (Jahre)</string>
+    <string name="editor_system_cost">Gesch. Ersatzkosten ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">Schützen Sie den Wiederverkaufswert jedes Hauses durch KI-Typenschild-OCR, Cloud-Sync und Käuferdossiers.</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash Geräte-Typenschild- &amp; Filterscanner</string>
+    <string name="paywall_feat_multi">Unbegrenzte Immobilien &amp; Cloud-Synchronisierung für den Haushalt</string>
+    <string name="paywall_feat_pdf">PDF-Hauswartungsdossier für Käufer &amp; Wiederverkauf</string>
+    <string name="paywall_feat_capex">10-Jahres-CapEx-Ersatzprognose &amp; Kostenübersicht</string>
+    <string name="paywall_plan_monthly">Monatlich</string>
+    <string name="paywall_plan_yearly">Jährlich (Bestes Angebot)</string>
+    <string name="paywall_plan_lifetime">Unbegrenzter Zugang</string>
+    <string name="paywall_cta_subscribe">Weiter</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_active">HearthCycle Pro ist aktiv</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Almanach-Einstellungen</string>
+    <string name="settings_property_section">Aktive Immobilie</string>
+    <string name="settings_add_property">Immobilie hinzufügen</string>
+    <string name="settings_property_name_hint">Immobilienname (z. B. Seehütte)</string>
+    <string name="settings_notifications_title">Wartungserinnerungen</string>
+    <string name="settings_notifications_desc">Benachrichtigungen mit „Erledigt“- und „7T pausieren“-Schaltflächen anzeigen</string>
+    <string name="settings_test_notification">Test-Erinnerung senden</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_desc">Hintergrundbild-Palette anstelle von Handwerker-Terracotta verwenden</string>
+    <string name="settings_cloud_section">Optionale Haushalts-Cloud-Synchronisierung</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Jetzt synchronisieren</string>
+    <string name="settings_pro_preview_title">Pro-Vorschau (QA / Offline-Test)</string>
+    <string name="settings_pro_preview_desc">Pro-Ansichten lokal für Tests ohne Play Store-Abrechnung freischalten</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="settings_close">Fertig</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Saisonale Wartungserinnerungen</string>
+    <string name="notif_channel_desc">Warnungen für fällige Filter, Anoden und saisonale Prüfungen</string>
+    <string name="notif_title_due">Hausprüfung fällig: %1$s</string>
+    <string name="notif_body_spec">Spezifikation: %1$s</string>
+    <string name="widget_name">HearthCycle Nächste Aufgaben</string>
+    <string name="widget_description">Zeigt Ihre nächsten 3 Hauswartungsaufgaben an</string>
+    <string name="widget_empty">Alle saisonalen Arbeiten sind auf dem neuesten Stand</string>
+</resources>
