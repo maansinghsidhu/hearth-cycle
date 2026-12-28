@@ -13,16 +13,9 @@ object CsvCodec {
     private val leadingControlPrefixes = setOf('\t', '\r')
 
     fun sanitizeCell(raw: String): String {
-        val rawFirst = raw.firstOrNull()
-        val trimmedFirst = raw.trimStart().firstOrNull()
-        val neutralized =
-            if ((rawFirst != null && rawFirst in leadingControlPrefixes) ||
-                (trimmedFirst != null && trimmedFirst in trimmedFormulaPrefixes)
-            ) {
-                "'$raw"
-            } else {
-                raw
-            }
+        val hasLeadingControl = raw.firstOrNull()?.let { it in leadingControlPrefixes } == true
+        val hasFormulaPrefix = raw.trimStart().firstOrNull()?.let { it in trimmedFormulaPrefixes } == true
+        val neutralized = if (hasLeadingControl || hasFormulaPrefix) "'$raw" else raw
         val escaped = neutralized.replace("\"", "\"\"")
         return "\"$escaped\""
     }
