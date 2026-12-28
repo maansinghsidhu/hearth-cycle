@@ -53,8 +53,8 @@ import androidx.compose.ui.unit.dp
 import com.northfield.hearthcycle.R
 import com.northfield.hearthcycle.data.engine.readBoundedBytes
 import com.northfield.hearthcycle.domain.model.AppTier
-import com.northfield.hearthcycle.domain.model.HomeSystem
-import com.northfield.hearthcycle.domain.model.MaintenanceTask
+import com.northfield.hearthcycle.ui.viewmodel.CloudAction
+import com.northfield.hearthcycle.ui.viewmodel.ExportFormat
 import com.northfield.hearthcycle.ui.viewmodel.HearthCycleUiState
 import com.northfield.hearthcycle.ui.viewmodel.HearthCycleViewModel
 import com.northfield.hearthcycle.ui.viewmodel.HearthTab
@@ -71,21 +71,17 @@ fun HearthCycleAppRoot(
 
     var showTaskEditor by rememberSaveable { mutableStateOf(false) }
     var editingTaskId by rememberSaveable { mutableStateOf<String?>(null) }
-
     var showSystemEditor by rememberSaveable { mutableStateOf(false) }
     var editingSystemId by rememberSaveable { mutableStateOf<String?>(null) }
-
     var showScannerSheet by rememberSaveable { mutableStateOf(false) }
     var showPaywallSheet by rememberSaveable { mutableStateOf(false) }
     var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
 
     val importBackupLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) {
-                val bytes = context.contentResolver.readBoundedBytes(uri)
-                if (bytes != null) {
-                    viewModel.importJsonBackup(bytes)
-                }
+            val bytes = uri?.let { context.contentResolver.readBoundedBytes(it) }
+            if (bytes != null) {
+                viewModel.importJsonBackup(bytes)
             }
         }
 
@@ -93,17 +89,14 @@ fun HearthCycleAppRoot(
         val msg = state.statusMessage
         if (!msg.isNullOrBlank()) {
             snackbarHostState.showSnackbar(msg)
-            viewModel.clearStatusMessage()
+            viewModel.clearTransient(status = true)
         }
     }
 
     val activeProperty = state.properties.firstOrNull { it.id == state.activePropertyId }
 
     Scaffold(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
+        modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             AlmanacTopBar(
@@ -114,130 +107,149 @@ fun HearthCycleAppRoot(
             )
         },
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ) {
-                NavigationBarItem(
-                    selected = state.activeTab == HearthTab.ALMANAC,
-                    onClick = { viewModel.selectTab(HearthTab.ALMANAC) },
-                    icon = { Icon(Icons.Rounded.CalendarMonth, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_almanac), maxLines = 1) },
-                    modifier = Modifier.testTag("tab_almanac"),
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == HearthTab.SYSTEMS,
-                    onClick = { viewModel.selectTab(HearthTab.SYSTEMS) },
-                    icon = { Icon(Icons.Rounded.Build, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_systems), maxLines = 1) },
-                    modifier = Modifier.testTag("tab_systems"),
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == HearthTab.BINDER,
-                    onClick = { viewModel.selectTab(HearthTab.BINDER) },
-                    icon = { Icon(Icons.Rounded.FolderCopy, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_binder), maxLines = 1) },
-                    modifier = Modifier.testTag("tab_binder"),
-                )
-            }
+            HearthCycleBottomBar(
+                activeTab = state.activeTab,
+                onSelectTab = viewModel::selectTab,
+            )
         },
     ) { innerPadding ->
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-        ) {
+        Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             if (state.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             } else {
-                when (state.activeTab) {
-                    HearthTab.ALMANAC ->
-                        SeasonalAlmanacScreen(
-                            state = state,
-                            onSelectSeason = viewModel::selectSeason,
-                            onSelectZone = viewModel::selectZone,
-                            onCompleteTask = viewModel::completeTask,
-                            onSnoozeTask = { id -> viewModel.snoozeTask(id, 7) },
-                            onEditTask = { task ->
-                                editingTaskId = task.id
-                                showTaskEditor = true
-                            },
-                            onAddTask = {
-                                editingTaskId = null
-                                showTaskEditor = true
-                            },
-                        )
-                    HearthTab.SYSTEMS ->
-                        SystemsLifespanScreen(
-                            state = state,
-                            onLogService = { sys ->
-                                viewModel.logSystemService(
-                                    systemId = sys.id,
-                                    title = "Routine Inspection & Service",
-                                    costUsd = 0,
-                                    notes = sys.consumableSpec,
-                                )
-                            },
-                            onEditSystem = { sys ->
-                                editingSystemId = sys.id
-                                showSystemEditor = true
-                            },
-                            onAddSystem = {
-                                editingSystemId = null
-                                showSystemEditor = true
-                            },
-                            onOpenPaywall = { showPaywallSheet = true },
-                        )
-                    HearthTab.BINDER ->
-                        ApplianceBinderScreen(
-                            state = state,
-                            onQueryChange = viewModel::updateBinderQuery,
-                            onOpenScanner = { showScannerSheet = true },
-                            onEditSystem = { sys ->
-                                editingSystemId = sys.id
-                                showSystemEditor = true
-                            },
-                            onExportCsv = viewModel::exportCsv,
-                            onExportJson = viewModel::exportJsonBackup,
-                            onImportJson = {
-                                importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
-                            },
-                            onExportPdf = {
-                                if (state.effectiveTier == AppTier.PRO) {
-                                    viewModel.exportPdfDossier()
-                                } else {
-                                    showPaywallSheet = true
-                                }
-                            },
-                        )
-                }
+                HearthTabContent(
+                    state = state,
+                    viewModel = viewModel,
+                    onEditTask = { id ->
+                        editingTaskId = id
+                        showTaskEditor = true
+                    },
+                    onEditSystem = { id ->
+                        editingSystemId = id
+                        showSystemEditor = true
+                    },
+                    onOpenScanner = { showScannerSheet = true },
+                    onOpenPaywall = { showPaywallSheet = true },
+                    onImportJson = {
+                        importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                    },
+                )
             }
         }
     }
 
+    HearthCycleModals(
+        state = state,
+        viewModel = viewModel,
+        activity = activity,
+        showTaskEditor = showTaskEditor,
+        editingTaskId = editingTaskId,
+        onDismissTaskEditor = { showTaskEditor = false },
+        showSystemEditor = showSystemEditor,
+        editingSystemId = editingSystemId,
+        onDismissSystemEditor = { showSystemEditor = false },
+        showScannerSheet = showScannerSheet,
+        onDismissScanner = { showScannerSheet = false },
+        showPaywallSheet = showPaywallSheet,
+        onOpenPaywall = { showPaywallSheet = true },
+        onDismissPaywall = { showPaywallSheet = false },
+        showSettingsSheet = showSettingsSheet,
+        onDismissSettings = { showSettingsSheet = false },
+    )
+}
+
+@Composable
+private fun HearthTabContent(
+    state: HearthCycleUiState,
+    viewModel: HearthCycleViewModel,
+    onEditTask: (String?) -> Unit,
+    onEditSystem: (String?) -> Unit,
+    onOpenScanner: () -> Unit,
+    onOpenPaywall: () -> Unit,
+    onImportJson: () -> Unit,
+) {
+    when (state.activeTab) {
+        HearthTab.ALMANAC ->
+            SeasonalAlmanacScreen(
+                state = state,
+                onSelectSeason = viewModel::selectSeason,
+                onSelectZone = viewModel::selectZone,
+                onCompleteTask = viewModel::completeTask,
+                onSnoozeTask = { id -> viewModel.snoozeTask(id, 7) },
+                onEditTask = { task -> onEditTask(task.id) },
+                onAddTask = { onEditTask(null) },
+            )
+        HearthTab.SYSTEMS ->
+            SystemsLifespanScreen(
+                state = state,
+                onLogService = { sys ->
+                    viewModel.logSystemService(sys.id, "Routine Inspection & Service", 0, sys.consumableSpec)
+                },
+                onEditSystem = { sys -> onEditSystem(sys.id) },
+                onAddSystem = { onEditSystem(null) },
+                onOpenPaywall = onOpenPaywall,
+            )
+        HearthTab.BINDER ->
+            ApplianceBinderScreen(
+                state = state,
+                onQueryChange = viewModel::updateBinderQuery,
+                onOpenScanner = onOpenScanner,
+                onEditSystem = { sys -> onEditSystem(sys.id) },
+                onExportCsv = { viewModel.exportData(ExportFormat.CSV) },
+                onExportJson = { viewModel.exportData(ExportFormat.JSON) },
+                onImportJson = onImportJson,
+                onExportPdf = {
+                    if (state.effectiveTier == AppTier.PRO) {
+                        viewModel.exportData(ExportFormat.PDF)
+                    } else {
+                        onOpenPaywall()
+                    }
+                },
+            )
+    }
+}
+
+@Composable
+private fun HearthCycleModals(
+    state: HearthCycleUiState,
+    viewModel: HearthCycleViewModel,
+    activity: Activity?,
+    showTaskEditor: Boolean,
+    editingTaskId: String?,
+    onDismissTaskEditor: () -> Unit,
+    showSystemEditor: Boolean,
+    editingSystemId: String?,
+    onDismissSystemEditor: () -> Unit,
+    showScannerSheet: Boolean,
+    onDismissScanner: () -> Unit,
+    showPaywallSheet: Boolean,
+    onOpenPaywall: () -> Unit,
+    onDismissPaywall: () -> Unit,
+    showSettingsSheet: Boolean,
+    onDismissSettings: () -> Unit,
+) {
     if (showTaskEditor) {
-        val editingTask: MaintenanceTask? = state.tasks.firstOrNull { it.id == editingTaskId }
+        val editingTask = state.tasks.firstOrNull { it.id == editingTaskId }
         TaskEditorSheet(
             existing = editingTask,
             defaultSeason = state.selectedSeason,
             systems = state.systems,
             onSave = { title, zone, season, spec, months, systemId ->
                 viewModel.saveTask(editingTask?.id, title, zone, season, spec, months, systemId)
-                showTaskEditor = false
+                onDismissTaskEditor()
             },
             onDelete =
                 editingTask?.let { task ->
                     {
-                        viewModel.deleteTask(task.id)
-                        showTaskEditor = false
+                        viewModel.deleteRecord(isTask = true, id = task.id)
+                        onDismissTaskEditor()
                     }
                 },
-            onDismiss = { showTaskEditor = false },
+            onDismiss = onDismissTaskEditor,
         )
     }
-
     if (showSystemEditor) {
-        val editingSystem: HomeSystem? = state.systems.firstOrNull { it.id == editingSystemId }
+        val editingSystem = state.systems.firstOrNull { it.id == editingSystemId }
         SystemEditorSheet(
             existing = editingSystem,
             onSave = { name, zone, mfg, model, serial, spec, year, life, cost, warranty ->
@@ -254,19 +266,18 @@ fun HearthCycleAppRoot(
                     replacementCostUsd = cost,
                     warrantyNote = warranty,
                 )
-                showSystemEditor = false
+                onDismissSystemEditor()
             },
             onDelete =
                 editingSystem?.let { sys ->
                     {
-                        viewModel.deleteSystem(sys.id)
-                        showSystemEditor = false
+                        viewModel.deleteRecord(isTask = false, id = sys.id)
+                        onDismissSystemEditor()
                     }
                 },
-            onDismiss = { showSystemEditor = false },
+            onDismiss = onDismissSystemEditor,
         )
     }
-
     if (showScannerSheet) {
         NameplateScannerSheet(
             isPro = state.effectiveTier == AppTier.PRO,
@@ -275,47 +286,67 @@ fun HearthCycleAppRoot(
             onAnalyzeBitmap = { bmp, preset -> viewModel.analyzeNameplate(bmp, preset) },
             onSaveToBinder = viewModel::saveScannedPlateToBinder,
             onOpenPaywall = {
-                showScannerSheet = false
-                showPaywallSheet = true
+                onDismissScanner()
+                onOpenPaywall()
             },
             onDismiss = {
-                viewModel.clearLatestScan()
-                showScannerSheet = false
+                viewModel.clearTransient(scan = true)
+                onDismissScanner()
             },
         )
     }
-
     if (showPaywallSheet) {
         ProPaywallSheet(
             isPro = state.effectiveTier == AppTier.PRO,
             billingState = state.billingState,
-            onPurchase = { productId ->
-                if (activity != null) {
-                    viewModel.purchasePro(activity, productId)
-                }
-            },
+            onPurchase = { productId -> activity?.let { viewModel.purchasePro(it, productId) } },
             onRestore = viewModel::restorePurchases,
-            onDismiss = { showPaywallSheet = false },
+            onDismiss = onDismissPaywall,
         )
     }
-
     if (showSettingsSheet) {
         SettingsSheet(
             state = state,
             onSelectProperty = viewModel::selectProperty,
             onAddProperty = viewModel::addProperty,
-            onToggleNotifications = viewModel::setNotificationsEnabled,
+            onToggleNotifications = { enabled -> viewModel.updateToggle(notifications = enabled) },
             onTestNotification = viewModel::triggerTestReminderNotification,
-            onToggleDynamicColor = viewModel::setDynamicColorEnabled,
-            onToggleDebugPro = viewModel::setDebugProPreview,
-            onSignInGoogle = {
-                if (activity != null) {
-                    viewModel.signInWithGoogle(activity)
-                }
-            },
-            onSignOut = viewModel::signOut,
-            onSyncNow = viewModel::syncNow,
-            onDismiss = { showSettingsSheet = false },
+            onToggleDynamicColor = { enabled -> viewModel.updateToggle(dynamicColor = enabled) },
+            onToggleDebugPro = { enabled -> viewModel.updateToggle(debugProPreview = enabled) },
+            onSignInGoogle = { viewModel.performCloudAction(CloudAction.SIGN_IN, activity) },
+            onSignOut = { viewModel.performCloudAction(CloudAction.SIGN_OUT) },
+            onSyncNow = { viewModel.performCloudAction(CloudAction.SYNC) },
+            onDismiss = onDismissSettings,
+        )
+    }
+}
+
+@Composable
+private fun HearthCycleBottomBar(
+    activeTab: HearthTab,
+    onSelectTab: (HearthTab) -> Unit,
+) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        NavigationBarItem(
+            selected = activeTab == HearthTab.ALMANAC,
+            onClick = { onSelectTab(HearthTab.ALMANAC) },
+            icon = { Icon(Icons.Rounded.CalendarMonth, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_almanac), maxLines = 1) },
+            modifier = Modifier.testTag("tab_almanac"),
+        )
+        NavigationBarItem(
+            selected = activeTab == HearthTab.SYSTEMS,
+            onClick = { onSelectTab(HearthTab.SYSTEMS) },
+            icon = { Icon(Icons.Rounded.Build, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_systems), maxLines = 1) },
+            modifier = Modifier.testTag("tab_systems"),
+        )
+        NavigationBarItem(
+            selected = activeTab == HearthTab.BINDER,
+            onClick = { onSelectTab(HearthTab.BINDER) },
+            icon = { Icon(Icons.Rounded.FolderCopy, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_binder), maxLines = 1) },
+            modifier = Modifier.testTag("tab_binder"),
         )
     }
 }
@@ -327,10 +358,7 @@ private fun AlmanacTopBar(
     onOpenPaywall: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
-    ) {
+    Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         Row(
             modifier =
                 Modifier
@@ -371,12 +399,7 @@ private fun AlmanacTopBar(
                         maxLines = 1,
                     )
                 },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                    )
-                },
+                leadingIcon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
                 colors =
                     AssistChipDefaults.assistChipColors(
                         containerColor =
@@ -392,10 +415,7 @@ private fun AlmanacTopBar(
                                 MaterialTheme.colorScheme.onPrimaryContainer
                             },
                     ),
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_pro_badge"),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_pro_badge"),
             )
             IconButton(
                 onClick = onOpenSettings,

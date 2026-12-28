@@ -42,6 +42,18 @@ enum class HearthTab {
     BINDER,
 }
 
+enum class ExportFormat {
+    CSV,
+    JSON,
+    PDF,
+}
+
+enum class CloudAction {
+    SIGN_IN,
+    SIGN_OUT,
+    SYNC,
+}
+
 data class HearthCycleUiState(
     val isLoading: Boolean = true,
     val activeTab: HearthTab = HearthTab.ALMANAC,
@@ -185,12 +197,19 @@ class HearthCycleViewModel
             navState.update { it.copy(binderQuery = query) }
         }
 
-        fun clearStatusMessage() {
-            navState.update { it.copy(statusMessage = null) }
-        }
-
-        fun clearPendingShare() {
-            navState.update { it.copy(pendingShareUri = null, pendingShareMime = null) }
+        fun clearTransient(
+            status: Boolean = false,
+            share: Boolean = false,
+            scan: Boolean = false,
+        ) {
+            navState.update { cur ->
+                cur.copy(
+                    statusMessage = if (status) null else cur.statusMessage,
+                    pendingShareUri = if (share) null else cur.pendingShareUri,
+                    pendingShareMime = if (share) null else cur.pendingShareMime,
+                    latestScanResult = if (scan) null else cur.latestScanResult,
+                )
+            }
         }
 
         fun completeTask(taskId: String) {
@@ -251,10 +270,17 @@ class HearthCycleViewModel
             }
         }
 
-        fun deleteTask(taskId: String) {
+        fun deleteRecord(
+            isTask: Boolean,
+            id: String,
+        ) {
             viewModelScope.launch {
-                homeRepository.deleteTask(taskId)
-                HearthCycleWidget.refreshAll(getApplication())
+                if (isTask) {
+                    homeRepository.deleteTask(id)
+                    HearthCycleWidget.refreshAll(getApplication())
+                } else {
+                    homeRepository.deleteSystem(id)
+                }
             }
         }
 
@@ -294,12 +320,6 @@ class HearthCycleViewModel
                     )
                 homeRepository.upsertSystem(system)
                 navState.update { it.copy(statusMessage = "Saved ${system.name}") }
-            }
-        }
-
-        fun deleteSystem(systemId: String) {
-            viewModelScope.launch {
-                homeRepository.deleteSystem(systemId)
             }
         }
 
@@ -391,49 +411,43 @@ class HearthCycleViewModel
             navState.update { it.copy(latestScanResult = null, activeTab = HearthTab.BINDER) }
         }
 
-        fun clearLatestScan() {
-            navState.update { it.copy(latestScanResult = null) }
-        }
-
-        fun exportCsv() {
+        fun exportData(format: ExportFormat) {
             viewModelScope.launch {
-                val uri = homeRepository.exportCsvToShareUri(uiState.value.activePropertyId)
-                navState.update {
-                    it.copy(
-                        pendingShareUri = uri,
-                        pendingShareMime = "text/csv",
-                        statusMessage = "CSV binder export ready",
-                    )
-                }
-            }
-        }
-
-        fun exportJsonBackup() {
-            viewModelScope.launch {
-                val uri = homeRepository.exportJsonBackupToShareUri()
-                navState.update {
-                    it.copy(
-                        pendingShareUri = uri,
-                        pendingShareMime = "application/json",
-                        statusMessage = "JSON backup ready",
-                    )
-                }
-            }
-        }
-
-        fun exportPdfDossier() {
-            if (uiState.value.effectiveTier != AppTier.PRO) {
-                navState.update { it.copy(statusMessage = "PDF Dossier requires HearthCycle Pro") }
-                return
-            }
-            viewModelScope.launch {
-                val uri = homeRepository.exportPdfDossierToShareUri(uiState.value.activePropertyId)
-                navState.update {
-                    it.copy(
-                        pendingShareUri = uri,
-                        pendingShareMime = "application/pdf",
-                        statusMessage = "Home Service PDF Dossier ready",
-                    )
+                when (format) {
+                    ExportFormat.CSV -> {
+                        val uri = homeRepository.exportCsvToShareUri(uiState.value.activePropertyId)
+                        navState.update {
+                            it.copy(
+                                pendingShareUri = uri,
+                                pendingShareMime = "text/csv",
+                                statusMessage = "CSV binder export ready",
+                            )
+                        }
+                    }
+                    ExportFormat.JSON -> {
+                        val uri = homeRepository.exportJsonBackupToShareUri()
+                        navState.update {
+                            it.copy(
+                                pendingShareUri = uri,
+                                pendingShareMime = "application/json",
+                                statusMessage = "JSON backup ready",
+                            )
+                        }
+                    }
+                    ExportFormat.PDF -> {
+                        if (uiState.value.effectiveTier != AppTier.PRO) {
+                            navState.update { it.copy(statusMessage = "PDF Dossier requires HearthCycle Pro") }
+                        } else {
+                            val uri = homeRepository.exportPdfDossierToShareUri(uiState.value.activePropertyId)
+                            navState.update {
+                                it.copy(
+                                    pendingShareUri = uri,
+                                    pendingShareMime = "application/pdf",
+                                    statusMessage = "Home Service PDF Dossier ready",
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -456,21 +470,15 @@ class HearthCycleViewModel
             }
         }
 
-        fun setNotificationsEnabled(enabled: Boolean) {
+        fun updateToggle(
+            notifications: Boolean? = null,
+            dynamicColor: Boolean? = null,
+            debugProPreview: Boolean? = null,
+        ) {
             viewModelScope.launch {
-                preferencesRepository.setNotificationsEnabled(enabled)
-            }
-        }
-
-        fun setDynamicColorEnabled(enabled: Boolean) {
-            viewModelScope.launch {
-                preferencesRepository.setDynamicColorEnabled(enabled)
-            }
-        }
-
-        fun setDebugProPreview(enabled: Boolean) {
-            viewModelScope.launch {
-                preferencesRepository.setDebugProPreview(enabled)
+                notifications?.let { preferencesRepository.setNotificationsEnabled(it) }
+                dynamicColor?.let { preferencesRepository.setDynamicColorEnabled(it) }
+                debugProPreview?.let { preferencesRepository.setDebugProPreview(it) }
             }
         }
 
@@ -500,67 +508,69 @@ class HearthCycleViewModel
             billingRepository.restorePurchases()
         }
 
-        fun signInWithGoogle(activity: Activity) {
+        fun performCloudAction(
+            action: CloudAction,
+            activity: Activity? = null,
+        ) {
             viewModelScope.launch {
-                navState.update { it.copy(syncState = SyncState.SYNCING) }
-                cloudSyncRepository.signInWithGoogle(activity).fold(
-                    onSuccess = { acct ->
-                        preferencesRepository.setCloudAccount(acct.uid, acct.email)
-                        navState.update {
-                            it.copy(
-                                syncState = SyncState.SYNCED,
-                                statusMessage = "Signed in as ${acct.email ?: acct.uid}",
-                            )
-                        }
-                    },
-                    onFailure = { err ->
+                when (action) {
+                    CloudAction.SIGN_IN -> {
+                        val hostActivity = activity ?: return@launch
+                        navState.update { it.copy(syncState = SyncState.SYNCING) }
+                        cloudSyncRepository.signInWithGoogle(hostActivity).fold(
+                            onSuccess = { acct ->
+                                preferencesRepository.setCloudAccount(acct.uid, acct.email)
+                                navState.update {
+                                    it.copy(
+                                        syncState = SyncState.SYNCED,
+                                        statusMessage = "Signed in as ${acct.email ?: acct.uid}",
+                                    )
+                                }
+                            },
+                            onFailure = { err ->
+                                navState.update {
+                                    it.copy(
+                                        syncState = cloudSyncRepository.initialSyncState(),
+                                        statusMessage = err.message ?: "Google sign-in unavailable",
+                                    )
+                                }
+                            },
+                        )
+                    }
+                    CloudAction.SIGN_OUT -> {
+                        cloudSyncRepository.signOut()
+                        preferencesRepository.setCloudAccount(null, null)
                         navState.update {
                             it.copy(
                                 syncState = cloudSyncRepository.initialSyncState(),
-                                statusMessage = err.message ?: "Google sign-in unavailable",
+                                statusMessage = "Signed out of cloud sync",
                             )
                         }
-                    },
-                )
-            }
-        }
-
-        fun signOut() {
-            viewModelScope.launch {
-                cloudSyncRepository.signOut()
-                preferencesRepository.setCloudAccount(null, null)
-                navState.update {
-                    it.copy(
-                        syncState = cloudSyncRepository.initialSyncState(),
-                        statusMessage = "Signed out of cloud sync",
-                    )
+                    }
+                    CloudAction.SYNC -> {
+                        navState.update { it.copy(syncState = SyncState.SYNCING) }
+                        val bundle = homeRepository.buildBackupBundle()
+                        cloudSyncRepository.syncBundle(bundle, uiState.value.latestScanResult).fold(
+                            onSuccess = { ts ->
+                                preferencesRepository.setLastSyncEpochMs(ts)
+                                navState.update {
+                                    it.copy(
+                                        syncState = SyncState.SYNCED,
+                                        statusMessage = "Synced ${bundle.systems.size} systems to household cloud",
+                                    )
+                                }
+                            },
+                            onFailure = { err ->
+                                navState.update {
+                                    it.copy(
+                                        syncState = SyncState.ERROR,
+                                        statusMessage = err.message ?: "Cloud sync unavailable offline",
+                                    )
+                                }
+                            },
+                        )
+                    }
                 }
-            }
-        }
-
-        fun syncNow() {
-            viewModelScope.launch {
-                navState.update { it.copy(syncState = SyncState.SYNCING) }
-                val bundle = homeRepository.buildBackupBundle()
-                cloudSyncRepository.syncBundle(bundle, uiState.value.latestScanResult).fold(
-                    onSuccess = { ts ->
-                        preferencesRepository.setLastSyncEpochMs(ts)
-                        navState.update {
-                            it.copy(
-                                syncState = SyncState.SYNCED,
-                                statusMessage = "Synced ${bundle.systems.size} systems to household cloud",
-                            )
-                        }
-                    },
-                    onFailure = { err ->
-                        navState.update {
-                            it.copy(
-                                syncState = SyncState.ERROR,
-                                statusMessage = err.message ?: "Cloud sync unavailable offline",
-                            )
-                        }
-                    },
-                )
             }
         }
     }

@@ -80,7 +80,7 @@
     <string name="scanner_capture">Cattura ed estrai</string>
     <string name="scanner_pick_photo">Scegli foto</string>
     <string name="scanner_sample_plate">Esegui targhetta di esempio</string>
-    <string name="scanner_permission_needed">Il permesso della fotocamera consente l&apos;anteprima dal vivo, oppure scegli una foto o prova l&apos;estrazione di esempio sottostante.</string>
+    <string name="scanner_permission_needed">Il permesso della fotocamera consente l\'anteprima dal vivo, oppure scegli una foto o prova l\'estrazione di esempio sottostante.</string>
     <string name="scanner_grant_camera">Abilita fotocamera</string>
     <string name="scanner_analyzing">Lettura specifiche targhetta…</string>
     <string name="scanner_save_to_binder">Salva nel registro</string>

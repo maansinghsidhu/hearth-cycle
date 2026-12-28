@@ -176,55 +176,70 @@ fun SystemEditorSheet(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.editor_cancel))
-                }
-                Button(
-                    onClick = {
-                        onSave(
-                            name,
-                            SystemZone.valueOf(zoneName),
-                            manufacturer,
-                            model,
-                            serial,
-                            spec,
-                            installYearStr.toIntOrNull() ?: defaultYear,
-                            lifespanStr.toIntOrNull() ?: 15,
-                            costStr.toIntOrNull() ?: 0,
-                            existing?.warrantyNote.orEmpty(),
-                        )
-                    },
-                    enabled = name.isNotBlank(),
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_save_system"),
-                ) {
-                    Text(stringResource(R.string.editor_save))
-                }
-            }
-
-            if (onDelete != null) {
-                TextButton(
-                    onClick = onDelete,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.editor_delete),
-                        color = MaterialTheme.colorScheme.error,
+            SystemEditorButtons(
+                saveEnabled = name.isNotBlank(),
+                onDismiss = onDismiss,
+                onSave = {
+                    onSave(
+                        name,
+                        SystemZone.valueOf(zoneName),
+                        manufacturer,
+                        model,
+                        serial,
+                        spec,
+                        installYearStr.toIntOrNull() ?: defaultYear,
+                        lifespanStr.toIntOrNull() ?: 15,
+                        costStr.toIntOrNull() ?: 0,
+                        existing?.warrantyNote.orEmpty(),
                     )
-                }
-            }
+                },
+                onDelete = onDelete,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun SystemEditorButtons(
+    saveEnabled: Boolean,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    onDelete: (() -> Unit)?,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedButton(
+            onClick = onDismiss,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.editor_cancel))
+        }
+        Button(
+            onClick = onSave,
+            enabled = saveEnabled,
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_save_system"),
+        ) {
+            Text(stringResource(R.string.editor_save))
+        }
+    }
+
+    if (onDelete != null) {
+        TextButton(
+            onClick = onDelete,
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.editor_delete),
+                color = MaterialTheme.colorScheme.error,
+            )
         }
     }
 }

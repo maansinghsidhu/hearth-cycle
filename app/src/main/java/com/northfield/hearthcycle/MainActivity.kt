@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
                     runCatching {
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.app_name)))
                     }
-                    viewModel.clearPendingShare()
+                    viewModel.clearTransient(share = true)
                 }
             }
 

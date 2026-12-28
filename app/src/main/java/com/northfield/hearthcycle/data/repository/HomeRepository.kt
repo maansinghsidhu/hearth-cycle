@@ -30,73 +30,68 @@ class HomeRepository(
     private val context: Context,
     private val db: HearthCycleDatabase = HearthCycleDatabase.getInstance(context),
 ) {
-    private val dao = db.dao()
-    private val json = Json {
-        prettyPrint = true
-        ignoreUnknownKeys = true
-        encodeDefaults = true
-    }
+    private val propertyDao = db.propertyDao()
+    private val systemDao = db.systemDao()
+    private val taskDao = db.taskDao()
+    private val eventDao = db.serviceEventDao()
+    private val json =
+        Json {
+            prettyPrint = true
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
 
     fun observeProperties(): Flow<List<PropertyProfile>> =
-        dao.observeProperties().map { list -> list.map { it.toDomain() } }
-
-    fun observeSystemsForProperty(propertyId: String): Flow<List<HomeSystem>> =
-        dao.observeSystemsForProperty(propertyId).map { list -> list.map { it.toDomain() } }
+        propertyDao.observeProperties().map { list -> list.map { it.toDomain() } }
 
     fun observeAllSystems(): Flow<List<HomeSystem>> =
-        dao.observeAllSystems().map { list -> list.map { it.toDomain() } }
-
-    fun observeTasksForProperty(propertyId: String): Flow<List<MaintenanceTask>> =
-        dao.observeTasksForProperty(propertyId).map { list -> list.map { it.toDomain() } }
+        systemDao.observeAllSystems().map { list -> list.map { it.toDomain() } }
 
     fun observeAllTasks(): Flow<List<MaintenanceTask>> =
-        dao.observeAllTasks().map { list -> list.map { it.toDomain() } }
-
-    fun observeServiceEventsForProperty(propertyId: String): Flow<List<ServiceEvent>> =
-        dao.observeServiceEventsForProperty(propertyId).map { list -> list.map { it.toDomain() } }
+        taskDao.observeAllTasks().map { list -> list.map { it.toDomain() } }
 
     suspend fun ensureSeeded() =
         withContext(Dispatchers.IO) {
-            if (dao.countProperties() == 0) {
+            if (propertyDao.countProperties() == 0) {
                 val today = LocalDate.now()
-                dao.upsertProperty(SeedCatalog.defaultProperty(today).toEntity())
-                dao.upsertSystems(SeedCatalog.defaultSystems(today).map { it.toEntity() })
-                dao.upsertTasks(SeedCatalog.defaultTasks(today).map { it.toEntity() })
-                dao.upsertServiceEvents(SeedCatalog.defaultServiceEvents(today).map { it.toEntity() })
+                propertyDao.upsertProperty(SeedCatalog.defaultProperty(today).toEntity())
+                systemDao.upsertSystems(SeedCatalog.defaultSystems(today).map { it.toEntity() })
+                taskDao.upsertTasks(SeedCatalog.defaultTasks(today).map { it.toEntity() })
+                eventDao.upsertServiceEvents(SeedCatalog.defaultServiceEvents(today).map { it.toEntity() })
             }
         }
 
     suspend fun upsertProperty(property: PropertyProfile) =
         withContext(Dispatchers.IO) {
-            dao.upsertProperty(property.toEntity())
+            propertyDao.upsertProperty(property.toEntity())
         }
 
     suspend fun upsertSystem(system: HomeSystem) =
         withContext(Dispatchers.IO) {
-            dao.upsertSystem(system.toEntity())
+            systemDao.upsertSystem(system.toEntity())
         }
 
     suspend fun deleteSystem(systemId: String) =
         withContext(Dispatchers.IO) {
-            dao.deleteSystem(systemId)
+            systemDao.deleteSystem(systemId)
         }
 
     suspend fun upsertTask(task: MaintenanceTask) =
         withContext(Dispatchers.IO) {
-            dao.upsertTask(task.toEntity())
+            taskDao.upsertTask(task.toEntity())
         }
 
     suspend fun deleteTask(taskId: String) =
         withContext(Dispatchers.IO) {
-            dao.deleteTask(taskId)
+            taskDao.deleteTask(taskId)
         }
 
     suspend fun completeTask(taskId: String): MaintenanceTask? =
         withContext(Dispatchers.IO) {
-            val existing = dao.getTaskById(taskId)?.toDomain() ?: return@withContext null
+            val existing = taskDao.getTaskById(taskId)?.toDomain() ?: return@withContext null
             val todayEpoch = LocalDate.now().toEpochDay()
             val updated = LifecycleScheduler.completeTaskAndAdvance(existing, todayEpoch)
-            dao.upsertTask(updated.toEntity())
+            taskDao.upsertTask(updated.toEntity())
             val event =
                 ServiceEvent(
                     id = "evt-${System.currentTimeMillis()}-${taskId.take(8)}",
@@ -107,7 +102,7 @@ class HomeRepository(
                     costUsd = 0,
                     notes = updated.consumableSpec,
                 )
-            dao.upsertServiceEvent(event.toEntity())
+            eventDao.upsertServiceEvent(event.toEntity())
             updated
         }
 
@@ -116,9 +111,9 @@ class HomeRepository(
         days: Int = 7,
     ): MaintenanceTask? =
         withContext(Dispatchers.IO) {
-            val existing = dao.getTaskById(taskId)?.toDomain() ?: return@withContext null
+            val existing = taskDao.getTaskById(taskId)?.toDomain() ?: return@withContext null
             val updated = LifecycleScheduler.snoozeTaskByDays(existing, days, LocalDate.now().toEpochDay())
-            dao.upsertTask(updated.toEntity())
+            taskDao.upsertTask(updated.toEntity())
             updated
         }
 
@@ -129,11 +124,11 @@ class HomeRepository(
         notes: String,
     ): HomeSystem? =
         withContext(Dispatchers.IO) {
-            val existing = dao.getSystemById(systemId)?.toDomain() ?: return@withContext null
+            val existing = systemDao.getSystemById(systemId)?.toDomain() ?: return@withContext null
             val todayEpoch = LocalDate.now().toEpochDay()
             val updated = existing.copy(lastServicedEpochDay = todayEpoch)
-            dao.upsertSystem(updated.toEntity())
-            dao.upsertServiceEvent(
+            systemDao.upsertSystem(updated.toEntity())
+            eventDao.upsertServiceEvent(
                 ServiceEvent(
                     id = "evt-${System.currentTimeMillis()}",
                     propertyId = existing.propertyId,
@@ -149,10 +144,10 @@ class HomeRepository(
 
     suspend fun exportCsvToShareUri(propertyId: String): android.net.Uri =
         withContext(Dispatchers.IO) {
-            val property = dao.getAllProperties().firstOrNull { it.id == propertyId }?.toDomain()
-            val systems = dao.getAllSystems().filter { it.propertyId == propertyId }.map { it.toDomain() }
-            val tasks = dao.getAllTasks().filter { it.propertyId == propertyId }.map { it.toDomain() }
-            val events = dao.getAllServiceEvents().filter { it.propertyId == propertyId }.map { it.toDomain() }
+            val property = propertyDao.getAllProperties().firstOrNull { it.id == propertyId }?.toDomain()
+            val systems = systemDao.getAllSystems().filter { it.propertyId == propertyId }.map { it.toDomain() }
+            val tasks = taskDao.getAllTasks().filter { it.propertyId == propertyId }.map { it.toDomain() }
+            val events = eventDao.getAllServiceEvents().filter { it.propertyId == propertyId }.map { it.toDomain() }
             val csvText = CsvCodec.exportSystemsAndTasksCsv(property?.name ?: "HearthCycle", systems, tasks, events)
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
             val file = File(exportDir, "hearthcycle-binder.csv")
@@ -179,16 +174,16 @@ class HomeRepository(
                     bundle.properties.size + bundle.systems.size + bundle.tasks.size + bundle.serviceEvents.size
                 require(totalRecords <= CsvCodec.MAX_IMPORT_RECORDS) { "Too many records in backup" }
                 if (bundle.properties.isNotEmpty()) {
-                    dao.upsertProperties(bundle.properties.map { it.toEntity() })
+                    propertyDao.upsertProperties(bundle.properties.map { it.toEntity() })
                 }
                 if (bundle.systems.isNotEmpty()) {
-                    dao.upsertSystems(bundle.systems.map { it.toEntity() })
+                    systemDao.upsertSystems(bundle.systems.map { it.toEntity() })
                 }
                 if (bundle.tasks.isNotEmpty()) {
-                    dao.upsertTasks(bundle.tasks.map { it.toEntity() })
+                    taskDao.upsertTasks(bundle.tasks.map { it.toEntity() })
                 }
                 if (bundle.serviceEvents.isNotEmpty()) {
-                    dao.upsertServiceEvents(bundle.serviceEvents.map { it.toEntity() })
+                    eventDao.upsertServiceEvents(bundle.serviceEvents.map { it.toEntity() })
                 }
                 bundle.systems.size to bundle.tasks.size
             }
@@ -196,29 +191,32 @@ class HomeRepository(
 
     suspend fun exportPdfDossierToShareUri(propertyId: String): android.net.Uri =
         withContext(Dispatchers.IO) {
-            val property = dao.getAllProperties().firstOrNull { it.id == propertyId }?.toDomain()
-            val systems = dao.getAllSystems().filter { it.propertyId == propertyId }.map { it.toDomain() }
-            val events = dao.getAllServiceEvents().filter { it.propertyId == propertyId }.map { it.toDomain() }
+            val property = propertyDao.getAllProperties().firstOrNull { it.id == propertyId }?.toDomain()
+            val systems = systemDao.getAllSystems().filter { it.propertyId == propertyId }.map { it.toDomain() }
+            val events = eventDao.getAllServiceEvents().filter { it.propertyId == propertyId }.map { it.toDomain() }
 
             val doc = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(612, 792, 1).create()
             val page = doc.startPage(pageInfo)
             val canvas = page.canvas
 
-            val headerPaint = Paint().apply {
-                color = Color.rgb(194, 65, 12)
-                textSize = 20f
-                isFakeBoldText = true
-            }
-            val subPaint = Paint().apply {
-                color = Color.rgb(45, 106, 79)
-                textSize = 13f
-                isFakeBoldText = true
-            }
-            val bodyPaint = Paint().apply {
-                color = Color.rgb(30, 27, 24)
-                textSize = 11f
-            }
+            val headerPaint =
+                Paint().apply {
+                    color = Color.rgb(194, 65, 12)
+                    textSize = 20f
+                    isFakeBoldText = true
+                }
+            val subPaint =
+                Paint().apply {
+                    color = Color.rgb(45, 106, 79)
+                    textSize = 13f
+                    isFakeBoldText = true
+                }
+            val bodyPaint =
+                Paint().apply {
+                    color = Color.rgb(30, 27, 24)
+                    textSize = 11f
+                }
 
             var y = 48f
             canvas.drawText("HearthCycle — Home Service & System Dossier", 40f, y, headerPaint)
@@ -235,11 +233,12 @@ class HomeRepository(
 
             val currentYear = LocalDate.now().year
             systems.take(12).forEach { sys ->
-                val rul = LifecycleScheduler.remainingUsefulLifePercent(
-                    sys.installYear,
-                    sys.expectedLifespanYears,
-                    currentYear,
-                )
+                val rul =
+                    LifecycleScheduler.remainingUsefulLifePercent(
+                        sys.installYear,
+                        sys.expectedLifespanYears,
+                        currentYear,
+                    )
                 val line = "${sys.name} · ${sys.manufacturer} ${sys.modelNumber} · SN: ${sys.serialNumber} · $rul% RUL"
                 canvas.drawText(line.take(92), 40f, y, bodyPaint)
                 y += 16f
@@ -272,15 +271,15 @@ class HomeRepository(
         withContext(Dispatchers.IO) {
             HearthCycleBackupBundle(
                 exportedAtIso = Instant.now().toString(),
-                properties = dao.getAllProperties().map { it.toDomain() },
-                systems = dao.getAllSystems().map { it.toDomain() },
-                tasks = dao.getAllTasks().map { it.toDomain() },
-                serviceEvents = dao.getAllServiceEvents().map { it.toDomain() },
+                properties = propertyDao.getAllProperties().map { it.toDomain() },
+                systems = systemDao.getAllSystems().map { it.toDomain() },
+                tasks = taskDao.getAllTasks().map { it.toDomain() },
+                serviceEvents = eventDao.getAllServiceEvents().map { it.toDomain() },
             )
         }
 
     suspend fun getAllTasksSnapshot(): List<MaintenanceTask> =
         withContext(Dispatchers.IO) {
-            dao.getAllTasks().map { it.toDomain() }
+            taskDao.getAllTasks().map { it.toDomain() }
         }
 }

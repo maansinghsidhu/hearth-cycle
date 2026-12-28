@@ -107,7 +107,7 @@ data class ServiceEventEntity(
 )
 
 @Dao
-interface HearthCycleDao {
+interface PropertyDao {
     @Query("SELECT * FROM properties ORDER BY createdEpochDay ASC")
     fun observeProperties(): Flow<List<PropertyEntity>>
 
@@ -122,10 +122,10 @@ interface HearthCycleDao {
 
     @Upsert
     suspend fun upsertProperties(entities: List<PropertyEntity>)
+}
 
-    @Query("SELECT * FROM home_systems WHERE propertyId = :propertyId ORDER BY name ASC")
-    fun observeSystemsForProperty(propertyId: String): Flow<List<HomeSystemEntity>>
-
+@Dao
+interface HomeSystemDao {
     @Query("SELECT * FROM home_systems ORDER BY name ASC")
     fun observeAllSystems(): Flow<List<HomeSystemEntity>>
 
@@ -143,10 +143,10 @@ interface HearthCycleDao {
 
     @Query("DELETE FROM home_systems WHERE id = :id")
     suspend fun deleteSystem(id: String)
+}
 
-    @Query("SELECT * FROM maintenance_tasks WHERE propertyId = :propertyId ORDER BY nextDueEpochDay ASC")
-    fun observeTasksForProperty(propertyId: String): Flow<List<MaintenanceTaskEntity>>
-
+@Dao
+interface MaintenanceTaskDao {
     @Query("SELECT * FROM maintenance_tasks ORDER BY nextDueEpochDay ASC")
     fun observeAllTasks(): Flow<List<MaintenanceTaskEntity>>
 
@@ -164,10 +164,10 @@ interface HearthCycleDao {
 
     @Query("DELETE FROM maintenance_tasks WHERE id = :id")
     suspend fun deleteTask(id: String)
+}
 
-    @Query("SELECT * FROM service_events WHERE propertyId = :propertyId ORDER BY performedEpochDay DESC")
-    fun observeServiceEventsForProperty(propertyId: String): Flow<List<ServiceEventEntity>>
-
+@Dao
+interface ServiceEventDao {
     @Query("SELECT * FROM service_events ORDER BY performedEpochDay DESC")
     suspend fun getAllServiceEvents(): List<ServiceEventEntity>
 
@@ -189,7 +189,13 @@ interface HearthCycleDao {
     exportSchema = true,
 )
 abstract class HearthCycleDatabase : RoomDatabase() {
-    abstract fun dao(): HearthCycleDao
+    abstract fun propertyDao(): PropertyDao
+
+    abstract fun systemDao(): HomeSystemDao
+
+    abstract fun taskDao(): MaintenanceTaskDao
+
+    abstract fun serviceEventDao(): ServiceEventDao
 
     companion object {
         @Volatile
