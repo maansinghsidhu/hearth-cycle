@@ -147,7 +147,7 @@ private fun SeasonalWheelDial(
     val secondary = MaterialTheme.colorScheme.secondary
     val tertiary = MaterialTheme.colorScheme.tertiary
     val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHigh
-    val outlineVariant = MaterialTheme.colorScheme.outlineVariant
+    val outline = MaterialTheme.colorScheme.outline
     val onSurface = MaterialTheme.colorScheme.onSurface
 
     Box(
@@ -185,7 +185,7 @@ private fun SeasonalWheelDial(
                     Triple(Season.SPRING, 275f, secondary),
                     Triple(Season.SUMMER, 5f, primary),
                     Triple(Season.AUTUMN, 95f, tertiary),
-                    Triple(Season.WINTER, 185f, outlineVariant),
+                    Triple(Season.WINTER, 185f, outline),
                 )
 
             quadrantSpecs.forEach { (season, startAngle, baseColor) ->

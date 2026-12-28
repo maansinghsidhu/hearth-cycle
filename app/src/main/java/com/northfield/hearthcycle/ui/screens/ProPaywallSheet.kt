@@ -139,21 +139,28 @@ fun ProPaywallSheet(
                         modifier =
                         Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 48.dp)
                             .testTag("plan_${plan.productId}"),
                     ) {
                         Row(
-                            modifier = Modifier.padding(14.dp),
+                            modifier = Modifier.fillMaxWidth().padding(14.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 text = stringResource(titleRes),
                                 style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f).padding(end = 12.dp),
                             )
                             Text(
                                 text = plan.formattedPrice,
                                 style = HearthSpecMonoStyle,
-                                color = MaterialTheme.colorScheme.primary,
+                                color =
+                                if (selected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                },
                             )
                         }
                     }

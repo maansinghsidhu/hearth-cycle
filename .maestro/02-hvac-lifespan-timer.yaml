@@ -1,0 +1,67 @@
+appId: com.northfield.hearthcycle
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: tab_systems
+    timeout: 15000
+- tapOn:
+    id: tab_systems
+- extendedWaitUntil:
+    visible:
+      id: list_systems
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: btn_log_service_sys-hvac-furnace
+    direction: DOWN
+    timeout: 20000
+    speed: 40
+    visibilityPercentage: 100
+    centerElement: true
+- assertVisible:
+    id: sys_card_sys-hvac-furnace
+- assertVisible:
+    id: gauge_sys-hvac-furnace
+- tapOn:
+    id: btn_log_service_sys-hvac-furnace
+- scrollUntilVisible:
+    element:
+      id: btn_add_system
+    direction: UP
+    timeout: 20000
+    speed: 40
+    centerElement: true
+- tapOn:
+    id: btn_add_system
+- extendedWaitUntil:
+    visible:
+      id: sheet_system_editor
+    timeout: 6000
+- tapOn:
+    id: input_system_name
+- inputText: "Basement Dehumidifier"
+- tapOn:
+    id: input_system_make
+- inputText: "Aprilaire"
+- tapOn:
+    id: input_system_model
+- inputText: "E080"
+- tapOn:
+    id: input_system_serial
+- inputText: "AP-8812"
+- tapOn:
+    id: input_system_spec
+- inputText: "MERV 13 Washable"
+- hideKeyboard
+- tapOn:
+    id: btn_save_system
+- scrollUntilVisible:
+    element: "Basement Dehumidifier"
+    direction: DOWN
+    timeout: 20000
+    speed: 40
+    centerElement: true
+- assertVisible: "Basement Dehumidifier"
+- takeScreenshot: maestro-artifacts/02-hvac-lifespan-timer

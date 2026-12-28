@@ -1,5 +1,6 @@
 package com.northfield.hearthcycle.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -192,7 +193,6 @@ private fun TaskAlmanacCard(
         }
 
     Surface(
-        onClick = onEdit,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
@@ -202,49 +202,51 @@ private fun TaskAlmanacCard(
             .testTag("task_card_${task.id}"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Surface(
-                    shape = MaterialTheme.shapes.extraSmall,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            Column(modifier = Modifier.fillMaxWidth().clickable(onClick = onEdit)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Surface(
+                        shape = MaterialTheme.shapes.extraSmall,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        Text(
+                            text = zoneLabel(task.zone),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
                     Text(
-                        text = zoneLabel(task.zone),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        text = dueLabel,
+                        style = HearthSpecMonoStyle,
+                        color = dueColor,
+                        modifier = Modifier.testTag("txt_due_${task.id}"),
                     )
                 }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 Text(
-                    text = dueLabel,
-                    style = HearthSpecMonoStyle,
-                    color = dueColor,
-                    modifier = Modifier.testTag("txt_due_${task.id}"),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = task.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            if (task.consumableSpec.isNotBlank()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "${task.consumableSpec} · ${stringResource(R.string.task_every_months, task.intervalMonths)}",
-                    style = HearthSpecMonoStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = task.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+
+                if (task.consumableSpec.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "${task.consumableSpec} · ${stringResource(R.string.task_every_months, task.intervalMonths)}",
+                        style = HearthSpecMonoStyle,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -271,7 +273,11 @@ private fun TaskAlmanacCard(
                 ) {
                     Icon(Icons.Rounded.CheckCircle, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.task_mark_done), maxLines = 1)
+                    Text(
+                        text = stringResource(R.string.task_mark_done),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
 
                 OutlinedButton(
@@ -284,7 +290,11 @@ private fun TaskAlmanacCard(
                 ) {
                     Icon(Icons.Rounded.Schedule, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.task_snooze_7d), maxLines = 1)
+                    Text(
+                        text = stringResource(R.string.task_snooze_7d),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
