@@ -1,0 +1,45 @@
+appId: com.northfield.hearthcycle
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: canvas_seasonal_wheel
+    timeout: 15000
+- assertVisible:
+    id: canvas_seasonal_wheel
+- tapOn:
+    id: btn_season_spring
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 35%"
+- extendedWaitUntil:
+    visible: "Replace HVAC Air Filter"
+    timeout: 8000
+- tapOn:
+    id: btn_done_task-hvac-filter
+- swipe:
+    start: "8%, 35%"
+    end: "8%, 78%"
+- tapOn:
+    id: btn_add_task
+- extendedWaitUntil:
+    visible:
+      id: sheet_task_editor
+    timeout: 6000
+- tapOn:
+    id: input_task_title
+- inputText: "Clean Dryer Vent"
+- tapOn:
+    id: input_task_spec
+- inputText: "4-inch Rotary Brush"
+- hideKeyboard
+- tapOn:
+    id: btn_save_task
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 35%"
+- extendedWaitUntil:
+    visible: "Clean Dryer Vent"
+    timeout: 8000
+- takeScreenshot: maestro-artifacts/01-seasonal-task-checklist

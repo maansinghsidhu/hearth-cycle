@@ -153,7 +153,12 @@ fun ProPaywallSheet(
                             Text(
                                 text = plan.formattedPrice,
                                 style = HearthSpecMonoStyle,
-                                color = MaterialTheme.colorScheme.primary,
+                                color =
+                                if (selected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                },
                             )
                         }
                     }

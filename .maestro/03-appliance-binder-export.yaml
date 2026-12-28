@@ -1,0 +1,53 @@
+appId: com.northfield.hearthcycle
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: btn_settings
+    timeout: 15000
+- tapOn:
+    id: btn_settings
+- extendedWaitUntil:
+    visible:
+      id: sheet_settings
+    timeout: 6000
+- swipe:
+    start: "50%, 78%"
+    end: "50%, 30%"
+- tapOn:
+    id: switch_pro_preview
+- tapOn:
+    id: btn_close_settings
+- tapOn:
+    id: tab_binder
+- extendedWaitUntil:
+    visible:
+      id: btn_scan_nameplate
+    timeout: 8000
+- tapOn:
+    id: btn_scan_nameplate
+- extendedWaitUntil:
+    visible:
+      id: btn_run_sample_plate
+    timeout: 6000
+- tapOn:
+    id: btn_run_sample_plate
+- extendedWaitUntil:
+    visible:
+      id: btn_save_scanned_plate
+    timeout: 8000
+- tapOn:
+    id: btn_save_scanned_plate
+- tapOn:
+    id: input_binder_search
+- inputText: "Rheem"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Rheem 50-Gal Gas Water Heater"
+    timeout: 8000
+- assertVisible:
+    id: btn_export_csv
+- assertVisible:
+    id: btn_export_pdf
+- takeScreenshot: maestro-artifacts/03-appliance-binder-export
