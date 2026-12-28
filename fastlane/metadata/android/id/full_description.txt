@@ -1,0 +1,16 @@
+Jaga agar setiap sistem di rumah Anda berjalan lancar tanpa langganan mahal atau catatan yang hilang. HearthCycle adalah almanak pemilik rumah yang mengutamakan offline yang menggabungkan jadwal pemeliharaan musiman, pengatur waktu masa pakai HVAC &amp; pemanas air, dan binder nomor seri peralatan.
+
+FITUR UTAMA
+• Piala Perawatan Musiman &amp; Daftar Periksa Zona Sistem: Putar tugas Musim Semi, Panas, Gugur, dan Dingin yang diatur di HVAC &amp; Udara, Pipa &amp; Air, Atap &amp; Eksterior, serta Kelistrikan &amp; Keselamatan.
+• Pengingat Filter &amp; Suku Cadang Aksi: Notifikasi lokal mencakup ukuran suku cadang yang tepat (seperti 16x25x1 MERV 11) ditambah tombol "Tandai Selesai" dan "Tunda 7h" instan.
+• Pengukur Sisa Usia Pakai (RUL) Peralatan: Lacak usia, pita kesehatan, dan perkiraan tahun penggantian untuk tungku, batang anoda pemanas air, atap, dan pompa sump Anda.
+• Binder Spesifikasi Peralatan &amp; Ekspor Tanpa Kunci: Simpan nomor model, nomor seri, catatan garansi, dan ekspor cadangan CSV atau JSON portabel kapan saja.
+• Widget Layar Beranda Glance: Lihat 3 pekerjaan rumah tangga Anda berikutnya sekilas.
+
+HEARTHCYCLE PRO (OPSIONAL)
+• Pemindai Pelat Nama Gemini 2.5 Flash: Arahkan kamera Anda ke stiker tungku, pemanas air, atau panel pemutus untuk mengekstrak merek, model, nomor seri, &amp; spesifikasi filter.
+• Sinkronisasi Cloud Rumah Tangga Multi-Properti: Sinkronkan beberapa rumah dengan aman di seluruh perangkat.
+• Dossier PDF Pembeli/Penjualan Kembali &amp; Perkiraan CapEx 10 Tahun: Buat dossier layanan yang bersih untuk asuransi rumah atau penjualan kembali.
+
+PRIVASI UTAMA
+Fitur inti bekerja 100% offline tanpa iklan dan tanpa pendaftaran wajib.

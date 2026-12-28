@@ -1,0 +1,16 @@
+Mantieni ogni impianto della tua casa perfettamente funzionante senza abbonamenti costosi o registri smarriti. HearthCycle è un almanacco per proprietari di casa con funzionamento offline che unisce un programma di manutenzione stagionale, timer di durata per HVAC e scaldabagno e un registro per i numeri di serie degli elettrodomestici.
+
+CARATTERISTICHE PRINCIPALI
+• Quadrante di cura stagionale e checklist per zona: ruota tra le attività di primavera, estate, autunno e inverno organizzate per HVAC e aria, idraulica e acqua, tetto ed esterni, elettricità e sicurezza.
+• Promemoria pratici per filtri e parti: le notifiche locali includono le dimensioni esatte dei componenti (come 16x25x1 MERV 11) e i pulsanti immediati "Segna come fatto" e "Posticipa 7g".
+• Indicatori di vita utile residua (RUL): monitora l'età, le fasce di salute e gli anni stimati di sostituzione per caldaia, anodo dello scaldabagno, tetto e pompa di sollevamento.
+• Registro specifiche e portabilità CSV/JSON: memorizza numeri di modello, numeri di serie, note di garanzia ed esporta backup portatili in CSV o JSON in qualsiasi momento.
+• Widget Glance per la schermata Home: visualizza le tue prossime 3 faccende domestiche a colpo d'occhio.
+
+HEARTHCYCLE PRO (FACOLTATIVO)
+• Scanner targhette Gemini 2.5 Flash: inquadra con la fotocamera la targhetta di una caldaia, scaldabagno o quadro elettrico per estrarre marca, modello, numero di serie e specifiche del filtro.
+• Sincronizzazione cloud multi-immobile e familiare: sincronizza più case in modo sicuro tra i dispositivi.
+• Dossier di servizio PDF per acquirenti/rivendita e previsioni CapEx a 10 anni: genera un dossier di pulizia per l'assicurazione o la rivendita.
+
+PRIVACY PRIMA DI TUTTO
+Le funzioni principali funzionano al 100% offline, senza pubblicità e senza alcuna registrazione obbligatoria.

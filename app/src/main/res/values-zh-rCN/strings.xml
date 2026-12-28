@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">工匠住宅业主年鉴</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">年鉴</string>
+    <string name="nav_systems">系统</string>
+    <string name="nav_binder">资料夹</string>
+    <string name="action_settings">设置</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">升级</string>
+    <string name="action_add_task">添加任务</string>
+    <string name="action_add_system">添加系统</string>
+    <string name="action_scan_plate">扫描铭牌</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">春季</string>
+    <string name="season_summer">夏季</string>
+    <string name="season_autumn">秋季</string>
+    <string name="season_winter">冬季</string>
+    <string name="season_wheel_title">季节性保养轮盘</string>
+    <string name="season_tasks_remaining">剩 %1$d 项到期</string>
+    <string name="season_completion_pct">已完成 %1$d%%</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">所有区域</string>
+    <string name="zone_hvac">暖通与空气</string>
+    <string name="zone_plumbing">管道与水务</string>
+    <string name="zone_exterior">屋顶与外墙</string>
+    <string name="zone_safety">电气与安全</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">标记为完成</string>
+    <string name="task_snooze_7d">推迟 7 天</string>
+    <string name="task_due_today">今天到期</string>
+    <string name="task_overdue_days">逾期 %1$d 天</string>
+    <string name="task_due_in_days">%1$d 天后到期</string>
+    <string name="task_every_months">每 %1$d 个月</string>
+    <string name="task_empty_title">当前季节和区域暂无任务</string>
+    <string name="task_empty_body">添加定期检查或切换季节转盘以查看其他家务。</string>
+    <string name="task_completed_toast">已记录任务并更新下次到期日</string>
+    <string name="task_snoozed_toast">任务已推迟 7 天</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">设备寿命与计时器</string>
+    <string name="systems_header_subtitle">剩余有效寿命曲线与耗材更换周期</string>
+    <string name="systems_rul_percent">剩余寿命 %1$d%%</string>
+    <string name="systems_replace_est">预计更换 %1$d</string>
+    <string name="systems_log_service">记录保养</string>
+    <string name="systems_consumable_label">耗材规格</string>
+    <string name="systems_health_good">状况良好</string>
+    <string name="systems_health_watch">提前规划</string>
+    <string name="systems_health_urgent">需尽快更换</string>
+    <string name="systems_capex_title">资本支出的更换预测</string>
+    <string name="systems_capex_pro_hint">多房产 10 年准备金预测（Pro版）</string>
+    <string name="systems_empty_title">尚无追踪的家居系统</string>
+    <string name="systems_empty_body">添加您的暖气炉、热水器、屋顶或排水泵以监控寿命曲线。</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">家电与规格资料夹</string>
+    <string name="binder_search_hint">搜索品牌、型号、序列号或筛选…</string>
+    <string name="binder_export_csv">导出 CSV</string>
+    <string name="binder_export_json">导出 JSON</string>
+    <string name="binder_export_pdf">PDF 档案袋</string>
+    <string name="binder_import_json">导入备份</string>
+    <string name="binder_model_label">型号</string>
+    <string name="binder_serial_label">序列号</string>
+    <string name="binder_installed_label">安装时间</string>
+    <string name="binder_warranty_label">保修</string>
+    <string name="binder_empty_title">没有找到匹配的家电</string>
+    <string name="binder_empty_body">扫描家电铭牌或添加您的第一个系统规格。</string>
+    <string name="export_success">已准备好可供分享的导出文件</string>
+    <string name="export_pro_only">PDF 住宅档案袋是 HearthCycle Pro 功能</string>
+    <string name="import_success">已恢复 %1$d 个系统和 %2$d 个任务</string>
+    <string name="import_error">无法读取备份文件（格式无效或超出大小限制）</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">铭牌规格扫描仪</string>
+    <string name="scanner_subtitle">对准暖气炉、热水器或配电盘贴纸 —— Gemini 2.5 Flash 可自动提取品牌、型号、序列号及过滤网规格。</string>
+    <string name="scanner_capture">拍摄并提取</string>
+    <string name="scanner_pick_photo">选择照片</string>
+    <string name="scanner_sample_plate">运行示例铭牌</string>
+    <string name="scanner_permission_needed">相机权限可启用实时预览，您也可以选择照片或运行下方的示例提取。</string>
+    <string name="scanner_grant_camera">启用相机</string>
+    <string name="scanner_analyzing">正在读取铭牌规格…</string>
+    <string name="scanner_save_to_binder">保存到资料夹</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash 实时</string>
+    <string name="scanner_mode_offline">离线规格预览</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">新建维护任务</string>
+    <string name="editor_edit_task">编辑维护任务</string>
+    <string name="editor_task_title">任务标题</string>
+    <string name="editor_task_spec">耗材或零件规格（例如 16x25x1 MERV 11）</string>
+    <string name="editor_task_interval">间隔（月）</string>
+    <string name="editor_save">保存</string>
+    <string name="editor_cancel">取消</string>
+    <string name="editor_delete">删除</string>
+    <string name="editor_new_system">添加家居系统</string>
+    <string name="editor_system_name">系统名称</string>
+    <string name="editor_system_make">制造商 / 品牌</string>
+    <string name="editor_system_model">型号</string>
+    <string name="editor_system_serial">序列号</string>
+    <string name="editor_system_install_year">安装年份</string>
+    <string name="editor_system_lifespan">预计寿命（年）</string>
+    <string name="editor_system_cost">预计更换成本 ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">通过 AI 铭牌 OCR、云同步和买家档案袋，保护每个房屋的转售价值。</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash 家电铭牌与过滤网扫描仪</string>
+    <string name="paywall_feat_multi">无限房产与家庭成员云同步</string>
+    <string name="paywall_feat_pdf">品牌化买家/转售 PDF 住宅服务档案袋导出</string>
+    <string name="paywall_feat_capex">10年资本支出更换预测与成本台账</string>
+    <string name="paywall_plan_monthly">按月订阅</string>
+    <string name="paywall_plan_yearly">按年订阅（超值）</string>
+    <string name="paywall_plan_lifetime">永久买断</string>
+    <string name="paywall_cta_subscribe">继续</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_active">HearthCycle Pro 已激活</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">年鉴设置</string>
+    <string name="settings_property_section">当前房产</string>
+    <string name="settings_add_property">添加房产</string>
+    <string name="settings_property_name_hint">房产名称（例如：湖畔小屋）</string>
+    <string name="settings_notifications_title">维护提醒</string>
+    <string name="settings_notifications_desc">推送带有“标记为完成”和“推迟 7 天”按钮的操作性提醒</string>
+    <string name="settings_test_notification">发送测试提醒</string>
+    <string name="settings_dynamic_color_title">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_desc">使用壁纸调色板代替工匠 terracotta 陶瓦色</string>
+    <string name="settings_cloud_section">可选家庭云同步</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步</string>
+    <string name="settings_pro_preview_title">Pro 预览（QA / 离线测试）</string>
+    <string name="settings_pro_preview_desc">在本地解锁 Pro 视图以供测试，无需 Google Play 计费</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_close">完成</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">季节性维护提醒</string>
+    <string name="notif_channel_desc">提醒到期的房屋过滤网、阳极棒和季节性检查</string>
+    <string name="notif_title_due">房屋检查到期：%1$s</string>
+    <string name="notif_body_spec">规格：%1$s</string>
+    <string name="widget_name">HearthCycle 近期任务</string>
+    <string name="widget_description">展示您接下来 3 项即将到期的家居维护任务</string>
+    <string name="widget_empty">所有季节性家务均已是最新状态</string>
+</resources>

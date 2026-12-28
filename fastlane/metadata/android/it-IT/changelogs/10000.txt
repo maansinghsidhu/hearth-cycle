@@ -1,0 +1,6 @@
+Versione iniziale di HearthCycle v1.0.0:
+- Quadrante di cura stagionale interattivo e checklist di manutenzione per zona
+- Indicatori di vita utile residua per HVAC, anodo dello scaldabagno, tetto e pompa
+- Notifiche locali interattive ("Segna come fatto" / "Posticipa 7g") e widget Glance delle prossime 3 attività
+- Registro seriali apparecchi con portabilità CSV/JSON
+- Pro opzionale: scanner targhette Gemini 2.5 Flash, sync cloud familiare, dossier PDF e previsioni CapEx

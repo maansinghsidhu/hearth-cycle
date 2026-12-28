@@ -1,0 +1,16 @@
+Mantenha cada sistema da sua casa funcionando perfeitamente sem assinaturas caras ou registros perdidos. O HearthCycle é um almanaque para proprietários com foco offline, combinando um cronograma de manutenção sazonal, temporizadores de vida útil de HVAC e aquecedores, e uma pasta de números de série.
+
+PRINCIPAIS RECURSOS
+• Disco de Cuidado Sazonal e Lista por Zonas: Alterne entre tarefas de Primavera, Verão, Outono e Inverno organizadas em Clima e Ar, Encanamento e Água, Telhado e Exterior, e Elétrica e Segurança.
+• Lembretes Acionáveis de Filtros e Peças: Notificações locais incluem tamanhos exatos (como 16x25x1 MERV 11) com botões instantâneos "Concluir" e "Adiar 7d".
+• Medidores de Vida Útil Restante (RUL): Monitore a idade, faixas de saúde e anos estimados de substituição para seu aquecedor, ânodo do aquecedor de água, telhado e bomba de poço.
+• Pasta de Especificações e Exportação Sem Amarras: Salve números de modelo, série, notas de garantia e exporte backups portáteis em CSV ou JSON a qualquer momento.
+• Widget de Tela Inicial Glance: Visualize suas próximas 3 tarefas domésticas rapidamente.
+
+HEARTHCYCLE PRO (OPCIONAL)
+• Scanner de Placa com Gemini 2.5 Flash: Aponte sua câmera para o adesivo do aquecedor, caldeira ou painel elétrico para extrair marca, modelo, série e especificações de filtros.
+• Sincronización em Nuvem Multipropriedade: Sincronize várias residências com segurança entre dispositivos.
+• Dossiê de Serviço em PDF para Compradores/Revenda e Previsão CapEx de 10 Anos: Gere um dossiê limpo para seguros ou revenda.
+
+PRIVACIDADE EM PRIMEIRO LUGAR
+Os recursos principais funcionam 100% offline, sem anúncios e sem cadastro obrigatório.

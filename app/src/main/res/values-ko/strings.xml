@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">장인 주택 관리 연감</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">연감</string>
+    <string name="nav_systems">시스템</string>
+    <string name="nav_binder">바인더</string>
+    <string name="action_settings">설정</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">업그레이드</string>
+    <string name="action_add_task">작업 추가</string>
+    <string name="action_add_system">시스템 추가</string>
+    <string name="action_scan_plate">명판 스캔</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">봄</string>
+    <string name="season_summer">여름</string>
+    <string name="season_autumn">가을</string>
+    <string name="season_winter">겨울</string>
+    <string name="season_wheel_title">계절별 관리 다이얼</string>
+    <string name="season_tasks_remaining">기한: %1$d개</string>
+    <string name="season_completion_pct">%1$d%% 완료</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">모든 구역</string>
+    <string name="zone_hvac">HVAC 및 공조</string>
+    <string name="zone_plumbing">배관 및 수자원</string>
+    <string name="zone_exterior">지붕 및 외장</string>
+    <string name="zone_safety">전기 및 안전</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">완료로 표시</string>
+    <string name="task_snooze_7d">7일 연기</string>
+    <string name="task_due_today">오늘 마감</string>
+    <string name="task_overdue_days">%1$d일 지연됨</string>
+    <string name="task_due_in_days">%1$d일 후 마감</string>
+    <string name="task_every_months">%1$d개월마다</string>
+    <string name="task_empty_title">이 계절 및 구역에 작업이 없습니다</string>
+    <string name="task_empty_body">정기 점검을 추가하거나 계절 다이얼을 전환하여 다른 집안일을 확인하세요.</string>
+    <string name="task_completed_toast">작업이 기록되었고 다음 마감일이 업데이트되었습니다</string>
+    <string name="task_snoozed_toast">작업을 7일 연기했습니다</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">설비 수명 및 타이머</string>
+    <string name="systems_header_subtitle">잔여 유효 수명 곡선 및 소모품 교체 주기</string>
+    <string name="systems_rul_percent">수명 %1$d%% 남음</string>
+    <string name="systems_replace_est">예상 교체 %1$d년</string>
+    <string name="systems_log_service">점검 기록</string>
+    <string name="systems_consumable_label">소모품 사양</string>
+    <string name="systems_health_good">양호</string>
+    <string name="systems_health_watch">사전 계획</string>
+    <string name="systems_health_urgent">곧 교체 필요</string>
+    <string name="systems_capex_title">자본 지출(CapEx) 교체 예측</string>
+    <string name="systems_capex_pro_hint">다중 부동산 10년 수선충당금 예측 (Pro)</string>
+    <string name="systems_empty_title">추적 중인 주택 설비가 없습니다</string>
+    <string name="systems_empty_body">보일러, 온수기, 지붕 또는 배수 펌프를 추가하여 수명 곡선을 모니터링하세요.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">가전 및 사양 바인더</string>
+    <string name="binder_search_hint">제조사, 모델, 일련번호 검색 또는 필터…</string>
+    <string name="binder_export_csv">CSV 내보내기</string>
+    <string name="binder_export_json">JSON 내보내기</string>
+    <string name="binder_export_pdf">PDF로서</string>
+    <string name="binder_import_json">백업 가져오기</string>
+    <string name="binder_model_label">모델</string>
+    <string name="binder_serial_label">일련번호</string>
+    <string name="binder_installed_label">설치일</string>
+    <string name="binder_warranty_label">보증</string>
+    <string name="binder_empty_title">일치하는 가전제품이 없습니다</string>
+    <string name="binder_empty_body">가전제품 명판을 스캔하거나 첫 번째 설비 사양을 추가하세요.</string>
+    <string name="export_success">공유할 준비가 된 내보내기 파일이 생성되었습니다</string>
+    <string name="export_pro_only">PDF 홈로서 기능은 HearthCycle Pro 전용입니다</string>
+    <string name="import_success">설비 %1$d개 및 작업 %2$d개를 복원했습니다</string>
+    <string name="import_error">백업 파일을 읽을 수 없습니다 (형식 오류 또는 크기 초과)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">명판 사양 스캐너</string>
+    <string name="scanner_subtitle">보일러, 온수기, 차단기 스티커를 촬영하세요. Gemini 2.5 Flash가 제조사, 모델, 일련번호 및 필터 사양을 추출합니다.</string>
+    <string name="scanner_capture">촬영 및 추출</string>
+    <string name="scanner_pick_photo">사진 선택</string>
+    <string name="scanner_sample_plate">샘플 명판 실행</string>
+    <string name="scanner_permission_needed">카메라 권한을 통해 실시간 미리보기가 가능하며, 사진을 선택하거나 아래 샘플 추출을 실행할 수 있습니다.</string>
+    <string name="scanner_grant_camera">카메라 활성화</string>
+    <string name="scanner_analyzing">명판 사양 읽는 중…</string>
+    <string name="scanner_save_to_binder">바인더에 저장</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash 라이브</string>
+    <string name="scanner_mode_offline">오프라인 사양 미리보기</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">새 유지보수 작업</string>
+    <string name="editor_edit_task">유지보수 작업 편집</string>
+    <string name="editor_task_title">작업 제목</string>
+    <string name="editor_task_spec">소모품 또는 부품 사양 (예: 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">주기 (월)</string>
+    <string name="editor_save">저장</string>
+    <string name="editor_cancel">취소</string>
+    <string name="editor_delete">삭제</string>
+    <string name="editor_new_system">주택 설비 추가</string>
+    <string name="editor_system_name">설비 이름</string>
+    <string name="editor_system_make">제조사 / 브랜드</string>
+    <string name="editor_system_model">모델 번호</string>
+    <string name="editor_system_serial">일련번호</string>
+    <string name="editor_system_install_year">설치 연도</string>
+    <string name="editor_system_lifespan">예상 수명 (년)</string>
+    <string name="editor_system_cost">예상 교체 비용 ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">AI 명판 OCR, 클라우드 동기화 및 구매자로서를 통해 모든 주택의 자산 가치를 보호하세요.</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash 가전 명판 및 필터 스캐너</string>
+    <string name="paywall_feat_multi">무제한 부동산 및 세대원 클라우드 동기화</string>
+    <string name="paywall_feat_pdf">브랜드가 적용된 구매자/재판매용 PDF 홈 서비스로서 내보내기</string>
+    <string name="paywall_feat_capex">10년 자본 지출(CapEx) 교체 예측 및 비용 장부</string>
+    <string name="paywall_plan_monthly">월간</string>
+    <string name="paywall_plan_yearly">연간 (최고 가성비)</string>
+    <string name="paywall_plan_lifetime">평생 이용권</string>
+    <string name="paywall_cta_subscribe">계속</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_active">HearthCycle Pro가 활성화되었습니다</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">연감 설정</string>
+    <string name="settings_property_section">활성 부동산</string>
+    <string name="settings_add_property">부동산 추가</string>
+    <string name="settings_property_name_hint">부동산 이름 (예: 호수 별장)</string>
+    <string name="settings_notifications_title">유지보수 알림</string>
+    <string name="settings_notifications_desc">완료 및 7일 연기 버튼이 포함된 유용한 알림 전송</string>
+    <string name="settings_test_notification">테스트 알림 보내기</string>
+    <string name="settings_dynamic_color_title">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_desc">장인 테라코타 대신 배경화면 팔레트 사용</string>
+    <string name="settings_cloud_section">선택적 가구 클라우드 동기화</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 동기화</string>
+    <string name="settings_pro_preview_title">Pro 미리보기 (QA / 오프라인 테스트)</string>
+    <string name="settings_pro_preview_desc">Google Play 결제 없이 로컬에서 Pro 화면 잠금 해제</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_close">완료</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">계절별 유지보수 알림</string>
+    <string name="notif_channel_desc">주택 필터, 양극봉 및 계절 점검 기한 알림</string>
+    <string name="notif_title_due">주택 점검 기한: %1$s</string>
+    <string name="notif_body_spec">사양: %1$s</string>
+    <string name="widget_name">HearthCycle 다음 작업</string>
+    <string name="widget_description">다가오는 3개의 주택 유지보수 작업 표시</string>
+    <string name="widget_empty">모든 계절별 집안일이 최신 상태입니다</string>
+</resources>

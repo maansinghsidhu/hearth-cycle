@@ -1,0 +1,6 @@
+Sortie initiale de HearthCycle v1.0.0 :
+- Cadran d'entretien saisonnier interactif et liste de contrôle par zones
+- Jauges de durée de vie restante pour HVAC, anode, toiture et pompe de relevage
+- Notifications locales actionnables ("Marquer Fait" / "Reporter 7j") & widget Glance
+- Classeur de numéros de série avec portabilité CSV/JSON
+- Optionnel Pro : scanner de plaque Gemini 2.5 Flash, synchro cloud, dossier PDF et prévision CapEx

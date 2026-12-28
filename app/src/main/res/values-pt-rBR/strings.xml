@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Almanaque do Proprietário Artesão</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanaque</string>
+    <string name="nav_systems">Sistemas</string>
+    <string name="nav_binder">Pasta</string>
+    <string name="action_settings">Configurações</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Atualizar</string>
+    <string name="action_add_task">Adicionar Tarefa</string>
+    <string name="action_add_system">Adicionar Sistema</string>
+    <string name="action_scan_plate">Escanear Placa</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Primavera</string>
+    <string name="season_summer">Verão</string>
+    <string name="season_autumn">Outono</string>
+    <string name="season_winter">Inverno</string>
+    <string name="season_wheel_title">Disco de Cuidado Sazonal</string>
+    <string name="season_tasks_remaining">%1$d pendentes</string>
+    <string name="season_completion_pct">%1$d%% concluído</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">Todas as Zonas</string>
+    <string name="zone_hvac">Clima e Ar</string>
+    <string name="zone_plumbing">Encanamento e Água</string>
+    <string name="zone_exterior">Telhado e Exterior</string>
+    <string name="zone_safety">Elétrica e Segurança</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Concluir</string>
+    <string name="task_snooze_7d">Adiar 7d</string>
+    <string name="task_due_today">Vence hoje</string>
+    <string name="task_overdue_days">Atrasado há %1$d d</string>
+    <string name="task_due_in_days">Em %1$d d</string>
+    <string name="task_every_months">A cada %1$d m</string>
+    <string name="task_empty_title">Nenhuma tarefa nesta temporada e zona</string>
+    <string name="task_empty_body">Adicione uma verificação recorrente ou altere o disco sazonal para inspecionar outras tarefas da casa.</string>
+    <string name="task_completed_toast">Tarefa registrada e próxima data avançada</string>
+    <string name="task_snoozed_toast">Tarefa adiada por 7 dias</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Vida Útil de Equipamentos e Temporizadores</string>
+    <string name="systems_header_subtitle">Curvas de vida útil restante e intervalos de consumíveis</string>
+    <string name="systems_rul_percent">%1$d%% de vida útil restante</string>
+    <string name="systems_replace_est">Substituição est. %1$d</string>
+    <string name="systems_log_service">Registrar Serviço</string>
+    <string name="systems_consumable_label">Especificação do Consumível</string>
+    <string name="systems_health_good">Saudável</string>
+    <string name="systems_health_watch">Planejar</string>
+    <string name="systems_health_urgent">Substituir Logo</string>
+    <string name="systems_capex_title">Previsão de Substituição CapEx</string>
+    <string name="systems_capex_pro_hint">Projeção de reserva de 10 anos multipropriedade (Pro)</string>
+    <string name="systems_empty_title">Nenhum sistema doméstico monitorado ainda</string>
+    <string name="systems_empty_body">Adicione seu aquecedor, caldeira, telhado ou bomba de poço para monitorar curvas de vida útil.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Pasta de Eletrodomésticos e Especificações</string>
+    <string name="binder_search_hint">Buscar marca, modelo, série ou filtrar…</string>
+    <string name="binder_export_csv">Exportar CSV</string>
+    <string name="binder_export_json">Exportar JSON</string>
+    <string name="binder_export_pdf">Dossiê em PDF</string>
+    <string name="binder_import_json">Importar Backup</string>
+    <string name="binder_model_label">Modelo</string>
+    <string name="binder_serial_label">Série</string>
+    <string name="binder_installed_label">Instalado</string>
+    <string name="binder_warranty_label">Garantia</string>
+    <string name="binder_empty_title">Nenhum eletrodoméstico correspondente</string>
+    <string name="binder_empty_body">Escaneie uma placa de identificação ou adicione a primeira especificação do seu sistema.</string>
+    <string name="export_success">Arquivo de exportação pronto para compartilhar</string>
+    <string name="export_pro_only">O dossiê doméstico em PDF é um recurso do HearthCycle Pro</string>
+    <string name="import_success">%1$d sistemas e %2$d tarefas restaurados</string>
+    <string name="import_error">Não foi possível ler o arquivo de backup (formato inválido ou limite de tamanho)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Scanner de Placa de Identificação</string>
+    <string name="scanner_subtitle">Aponte para o adesivo da caldeira, aquecedor ou painel elétrico — o Gemini 2.5 Flash extrai marca, modelo, série e especificações de filtro.</string>
+    <string name="scanner_capture">Capturar e Extrair</string>
+    <string name="scanner_pick_photo">Escolher Foto</string>
+    <string name="scanner_sample_plate">Executar Placa de Exemplo</string>
+    <string name="scanner_permission_needed">A permissão da câmera ativa a pré-visualização ao vivo, ou escolha uma foto / execute a extração de exemplo abaixo.</string>
+    <string name="scanner_grant_camera">Ativar Câmera</string>
+    <string name="scanner_analyzing">Lendo especificações da placa…</string>
+    <string name="scanner_save_to_binder">Salvar na Pasta</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash ao Vivo</string>
+    <string name="scanner_mode_offline">Pré-visualização Offline</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">Nova Tarefa de Manutenção</string>
+    <string name="editor_edit_task">Editar Tarefa de Manutenção</string>
+    <string name="editor_task_title">Título da tarefa</string>
+    <string name="editor_task_spec">Especificação de peça ou consumível (ex. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Intervalo (meses)</string>
+    <string name="editor_save">Salvar</string>
+    <string name="editor_cancel">Cancelar</string>
+    <string name="editor_delete">Excluir</string>
+    <string name="editor_new_system">Adicionar Sistema Doméstico</string>
+    <string name="editor_system_name">Nome do sistema</string>
+    <string name="editor_system_make">Fabricante / Marca</string>
+    <string name="editor_system_model">Número do modelo</string>
+    <string name="editor_system_serial">Número de série</string>
+    <string name="editor_system_install_year">Ano de instalação</string>
+    <string name="editor_system_lifespan">Vida útil estimada (anos)</string>
+    <string name="editor_system_cost">Custo est. de substituição ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">Proteja o valor de revenda em cada casa com OCR de placa por IA, sincronização em nuvem e dossiês para compradores.</string>
+    <string name="paywall_feat_ocr">Scanner de placa e filtros de eletrodomésticos com Gemini 2.5 Flash</string>
+    <string name="paywall_feat_multi">Propriedades ilimitadas e sincronização em nuvem familiar</string>
+    <string name="paywall_feat_pdf">Exportação de dossiê de serviço residencial em PDF para compradores/revenda</string>
+    <string name="paywall_feat_capex">Previsão de substituição CapEx de 10 anos e livro de custos</string>
+    <string name="paywall_plan_monthly">Mensal</string>
+    <string name="paywall_plan_yearly">Anual (Melhor Valor)</string>
+    <string name="paywall_plan_lifetime">Acesso Vitalício</string>
+    <string name="paywall_cta_subscribe">Continuar</string>
+    <string name="paywall_restore">Restaurar Compras</string>
+    <string name="paywall_active">HearthCycle Pro está ativo</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Configurações do Almanaque</string>
+    <string name="settings_property_section">Propriedade Ativa</string>
+    <string name="settings_add_property">Adicionar Propriedade</string>
+    <string name="settings_property_name_hint">Nome da propriedade (ex. Casa do Lago)</string>
+    <string name="settings_notifications_title">Lembretes de Manutenção</string>
+    <string name="settings_notifications_desc">Exibir lembretes acionáveis com botões Concluir e Adiar 7d</string>
+    <string name="settings_test_notification">Enviar Lembrete de Teste</string>
+    <string name="settings_dynamic_color_title">Cor Dinâmica Material You</string>
+    <string name="settings_dynamic_color_desc">Usar paleta do papel de parede em vez de Terracota Artesão</string>
+    <string name="settings_cloud_section">Sincronização em Nuvem Opcional</string>
+    <string name="settings_sign_in_google">Entrar com o Google</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_sync_now">Sincronizar Agora</string>
+    <string name="settings_pro_preview_title">Prévia Pro (Teste de QA / Offline)</string>
+    <string name="settings_pro_preview_desc">Desbloquear recursos Pro localmente para testes sem faturamento da Play Store</string>
+    <string name="settings_privacy_policy">Política de Privacidade</string>
+    <string name="settings_close">Concluído</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Lembretes de Manutenção Sazonal</string>
+    <string name="notif_channel_desc">Alertas para filtros, ânodos e revisões sazonais da casa pendentes</string>
+    <string name="notif_title_due">Manutenção Doméstica Pendente: %1$s</string>
+    <string name="notif_body_spec">Especificação: %1$s</string>
+    <string name="widget_name">Próximas Tarefas do HearthCycle</string>
+    <string name="widget_description">Exibe suas próximas 3 tarefas de manutenção doméstica</string>
+    <string name="widget_empty">Todas as tarefas sazonais estão em dia</string>
+</resources>

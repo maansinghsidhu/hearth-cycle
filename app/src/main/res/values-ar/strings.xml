@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HearthCycle</string>
+    <string name="app_tagline">تقويم أصحاب المنازل المحترفون</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">التقويم</string>
+    <string name="nav_systems">الأنظمة</string>
+    <string name="nav_binder">المجلد</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_pro_badge">برو</string>
+    <string name="action_upgrade">ترقية</string>
+    <string name="action_add_task">إضافة مهمة</string>
+    <string name="action_add_system">إضافة نظام</string>
+    <string name="action_scan_plate">مسح لوحة البيانات</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">الربيع</string>
+    <string name="season_summer">الصيف</string>
+    <string name="season_autumn">الخريف</string>
+    <string name="season_winter">الشتاء</string>
+    <string name="season_wheel_title">قرص الرعاية الموسمية</string>
+    <string name="season_tasks_remaining">%1$d مهام مستحقة</string>
+    <string name="season_completion_pct">%1$d%% مكتمل</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">جميع المناطق</string>
+    <string name="zone_hvac">التدفئة والتهوية والهواء</string>
+    <string name="zone_plumbing">السباكة والمياه</string>
+    <string name="zone_exterior">السقف والواجهة الخارجية</string>
+    <string name="zone_safety">الكهرباء والسلامة</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">وضع علامة تم</string>
+    <string name="task_snooze_7d">تأجيل 7 أيام</string>
+    <string name="task_due_today">مستحق اليوم</string>
+    <string name="task_overdue_days">متأخر %1$d يوم</string>
+    <string name="task_due_in_days">خلال %1$d يوم</string>
+    <string name="task_every_months">كل %1$d شهر</string>
+    <string name="task_empty_title">لا توجد مهام في هذا الموسم والمنطقة</string>
+    <string name="task_empty_body">أضف فحصاً متكرراً أو قم بتبديل قرصك الموسمي لفحص الأعمال المنزلية الأخرى.</string>
+    <string name="task_completed_toast">تم تسجيل المهمة وتأجيل تاريخ الاستحقاق القادم</string>
+    <string name="task_snoozed_toast">تم تأجيل المهمة لمدة 7 أيام</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">عمر المعدات والمؤقتات</string>
+    <string name="systems_header_subtitle">منحنيات العمر المفيد المتبقي وفترات المواد المستهلكة</string>
+    <string name="systems_rul_percent">متبقي %1$d%% من العمر</string>
+    <string name="systems_replace_est">توقع الاستبدال %1$d</string>
+    <string name="systems_log_service">تسجيل الخدمة</string>
+    <string name="systems_consumable_label">مواصفات المواد المستهلكة</string>
+    <string name="systems_health_good">سليم</string>
+    <string name="systems_health_watch">التخطيط مسبقاً</string>
+    <string name="systems_health_urgent">استبدال قريباً</string>
+    <string name="systems_capex_title">توقعات استبدال النفقات الرأسمالية</string>
+    <string name="systems_capex_pro_hint">توقع احتياطي لمدة 10 سنوات متعدد العقارات (برو)</string>
+    <string name="systems_empty_title">لم تتم تتبع أي أنظمة منزلية بعد</string>
+    <string name="systems_empty_body">أضف الفرن أو سخان المياه أو السقف أو مضخة التصريف لمراقبة منحنيات العمر.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">مجلد الأجهزة والمواصفات</string>
+    <string name="binder_search_hint">البحث عن العلامة التجارية أو الطراز أو الرقم التسلسلي أو التصفية…</string>
+    <string name="binder_export_csv">تصدير CSV</string>
+    <string name="binder_export_json">تصدير JSON</string>
+    <string name="binder_export_pdf">ملف PDF الخدمي</string>
+    <string name="binder_import_json">استيراد النسخة الاحتياطية</string>
+    <string name="binder_model_label">الموديل</string>
+    <string name="binder_serial_label">الرقم التسلسلي</string>
+    <string name="binder_installed_label">تاريخ التركيب</string>
+    <string name="binder_warranty_label">الضمان</string>
+    <string name="binder_empty_title">لا توجد أجهزة مطابقة</string>
+    <string name="binder_empty_body">قم بنسح لوحة تصنيف الجهاز الضوئي أو أضف مواصفات نظامك الأول.</string>
+    <string name="export_success">ملف التصدير جاهز للمشاركة</string>
+    <string name="export_pro_only">ملف PDF الخدمي هو ميزة من ميزات HearthCycle Pro</string>
+    <string name="import_success">تم استعادة %1$d أنظمة و%2$d مهام</string>
+    <string name="import_error">تعذر قراءة ملف النسخ الاحتياطي (تنسيق غير صالح أو تجاوز حد الحجم)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">ماسح مواصفات لوحة البيانات</string>
+    <string name="scanner_subtitle">وجه الكاميرا نحو ملصق الفرن أو سخان المياه أو لوحة القواطع — يقوم Gemini 2.5 Flash باستخراج العلامة التجارية والطراز والرقم التسلسلي ومواصفات الفلتر.</string>
+    <string name="scanner_capture">التقاط واستخراج</string>
+    <string name="scanner_pick_photo">اختيار صورة</string>
+    <string name="scanner_sample_plate">تشغيل لوحة نموذجية</string>
+    <string name="scanner_permission_needed">يتيح إذن الكاميرا المعاينة المباشرة للوحة، أو اختر صورة / شغّل استخراج نموذج أدناه.</string>
+    <string name="scanner_grant_camera">تمكين الكاميرا</string>
+    <string name="scanner_analyzing">جاري قراءة مواصفات لوحة البيانات…</string>
+    <string name="scanner_save_to_binder">حفظ في المجلد</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash المباشر</string>
+    <string name="scanner_mode_offline">معاينة المواصفات بدون إنترنت</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">مهمة صيانة جديدة</string>
+    <string name="editor_edit_task">تعديل مهمة الصيانة</string>
+    <string name="editor_task_title">عنوان المهمة</string>
+    <string name="editor_task_spec">مواصفات المواد المستهلكة أو الأجزاء (مثل 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">الفاصل الزمني (بالشهور)</string>
+    <string name="editor_save">حفظ</string>
+    <string name="editor_cancel">إلغاء</string>
+    <string name="editor_delete">حذف</string>
+    <string name="editor_new_system">إضافة نظام منزلي</string>
+    <string name="editor_system_name">اسم النظام</string>
+    <string name="editor_system_make">الشركة المصنعة / العلامة التجارية</string>
+    <string name="editor_system_model">رقم الطراز</string>
+    <string name="editor_system_serial">الرقم التسلسلي</string>
+    <string name="editor_system_install_year">سنة التركيب</string>
+    <string name="editor_system_lifespan">العمر المتوقع (بالسنوات)</string>
+    <string name="editor_system_cost">تكلفة الاستبدال المقدرة ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">احمِ قيمة إعادة البيع في كل منزل باستخدام تقنية التعرف الضوئي على لوحات البيانات بالذكاء الاصطناعي والمزامنة السحابية وملفات المشترين.</string>
+    <string name="paywall_feat_ocr">ماسح لوحات تصنيف الأجهزة والفلتر بواسطة Gemini 2.5 Flash</string>
+    <string name="paywall_feat_multi">عقارات غير محدودة ومزامنة سحابية لأفراد الأسرة</string>
+    <string name="paywall_feat_pdf">تصدير ملف خدمة المنزل PDF للمشترين وإعادة البيع بشعار مخصص</string>
+    <string name="paywall_feat_capex">توقعات استبدال النفقات الرأسمالية لمدة 10 سنوات وسجل التكاليف</string>
+    <string name="paywall_plan_monthly">شهري</string>
+    <string name="paywall_plan_yearly">سنوي (الأفضل قيمة)</string>
+    <string name="paywall_plan_lifetime">فتح مدى الحياة</string>
+    <string name="paywall_cta_subscribe">متابعة</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_active">HearthCycle Pro مفعل</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">إعدادات التقويم</string>
+    <string name="settings_property_section">العقار النشط</string>
+    <string name="settings_add_property">إضافة عقار</string>
+    <string name="settings_property_name_hint">اسم العقار (مثل: كوخ البحيرة)</string>
+    <string name="settings_notifications_title">تذكيرات الصيانة</string>
+    <string name="settings_notifications_desc">إرسال تذكيرات قابلة للتنفيذ مع أزرار وضع علامة تم وتأجيل 7 أيام</string>
+    <string name="settings_test_notification">إرسال تذكير تجريبي</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة ألوان الخلفية بدلاً من لون تيراكوتا الحرفي</string>
+    <string name="settings_cloud_section">المزامنة السحابية المنزلية الاختيارية</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الآن</string>
+    <string name="settings_pro_preview_title">معاينة برو (فحص الجودة / اختبار بدون إنترنت)</string>
+    <string name="settings_pro_preview_desc">فتح عروض برو محلياً للاختبار بدون فوترة متجر جوجل بلاي</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_close">تم</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">تذكيرات الصيانة الموسمية</string>
+    <string name="notif_channel_desc">تنبيهات لفلاتر المنزل المستحقة والأعمدة المؤكسدة والفحوصات الموسمية</string>
+    <string name="notif_title_due">فحص المنزل مستحق: %1$s</string>
+    <string name="notif_body_spec">المواصفات: %1$s</string>
+    <string name="widget_name">مهام HearthCycle القادمة</string>
+    <string name="widget_description">يعرض مهام صيانة المنزل الثلاث القادمة</string>
+    <string name="widget_empty">جميع الأعمال الموسمية محدثة</string>
+</resources>

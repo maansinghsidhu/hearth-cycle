@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HearthCycle</string>
+    <string name="app_tagline">Almanak Pemilik Rumah Profesional</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanak</string>
+    <string name="nav_systems">Sistem</string>
+    <string name="nav_binder">Binder</string>
+    <string name="action_settings">Pengaturan</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Tingkatkan</string>
+    <string name="action_add_task">Tambah Tugas</string>
+    <string name="action_add_system">Tambah Sistem</string>
+    <string name="action_scan_plate">Pindai Pelat</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Musim Semi</string>
+    <string name="season_summer">Musim Panas</string>
+    <string name="season_autumn">Musim Gugur</string>
+    <string name="season_winter">Musim Dingin</string>
+    <string name="season_wheel_title">Dial Perawatan Musiman</string>
+    <string name="season_tasks_remaining">%1$d jatuh tempo</string>
+    <string name="season_completion_pct">%1$d%% selesai</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">Semua Zona</string>
+    <string name="zone_hvac">HVAC &amp; Udara</string>
+    <string name="zone_plumbing">Pipa &amp; Air</string>
+    <string name="zone_exterior">Atap &amp; Eksterior</string>
+    <string name="zone_safety">Kelistrikan &amp; Keselamatan</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Tandai Selesai</string>
+    <string name="task_snooze_7d">Tunda 7h</string>
+    <string name="task_due_today">Jatuh tempo hari ini</string>
+    <string name="task_overdue_days">Terlambat %1$d h</string>
+    <string name="task_due_in_days">Dalam %1$d h</string>
+    <string name="task_every_months">Setiap %1$d bln</string>
+    <string name="task_empty_title">Tidak ada tugas di musim dan zona ini</string>
+    <string name="task_empty_body">Tambahkan pemeriksaan berkala atau ubah dial musiman Anda untuk memeriksa pekerjaan rumah lainnya.</string>
+    <string name="task_completed_toast">Tugas dicatat dan tanggal jatuh tempo berikutnya dimajukan</string>
+    <string name="task_snoozed_toast">Tugas ditunda selama 7 hari</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Masa Pakai &amp; Pengatur Waktu Peralatan</string>
+    <string name="systems_header_subtitle">Kurva sisa masa pakai berguna dan interval bahan habis pakai</string>
+    <string name="systems_rul_percent">%1$d%% sisa usia</string>
+    <string name="systems_replace_est">Perkiraan ganti %1$d</string>
+    <string name="systems_log_service">Catat Servis</string>
+    <string name="systems_consumable_label">Spesifikasi Bahan Habis Pakai</string>
+    <string name="systems_health_good">Sehat</string>
+    <string name="systems_health_watch">Rencanakan Ke Depan</string>
+    <string name="systems_health_urgent">Segera Ganti</string>
+    <string name="systems_capex_title">Prakiraan Penggantian CapEx</string>
+    <string name="systems_capex_pro_hint">Proyeksi cadangan 10 tahun multi-properti (Pro)</string>
+    <string name="systems_empty_title">Belum ada sistem rumah yang dilacak</string>
+    <string name="systems_empty_body">Tambahkan tungku, pemanas air, atap, atau pompa sump Anda untuk memantau kurva masa pakai.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Binder Peralatan &amp; Spesifikasi</string>
+    <string name="binder_search_hint">Cari merek, model, nomor seri, atau filter…</string>
+    <string name="binder_export_csv">Ekspor CSV</string>
+    <string name="binder_export_json">Ekspor JSON</string>
+    <string name="binder_export_pdf">Dossier PDF</string>
+    <string name="binder_import_json">Impor Cadangan</string>
+    <string name="binder_model_label">Model</string>
+    <string name="binder_serial_label">Nomor Seri</string>
+    <string name="binder_installed_label">Dipasang</string>
+    <string name="binder_warranty_label">Garansi</string>
+    <string name="binder_empty_title">Tidak ada peralatan yang cocok</string>
+    <string name="binder_empty_body">Pindai pelat peringkat peralatan atau tambahkan spesifikasi sistem pertama Anda.</string>
+    <string name="export_success">File ekspor siap dibagikan</string>
+    <string name="export_pro_only">Dossier Rumah PDF adalah fitur HearthCycle Pro</string>
+    <string name="import_success">Memulihkan %1$d sistem dan %2$d tugas</string>
+    <string name="import_error">Tidak dapat membaca file cadangan (format tidak valid atau batas ukuran)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Pemindai Spesifikasi Pelat Peringkat</string>
+    <string name="scanner_subtitle">Arahkan ke tungku, pemanas air, atau stiker pemutus — Gemini 2.5 Flash mengekstrak merek, model, nomor seri &amp; spesifikasi filter.</string>
+    <string name="scanner_capture">Tangkap &amp; Ekstrak</string>
+    <string name="scanner_pick_photo">Pilih Foto</string>
+    <string name="scanner_sample_plate">Jalankan Pelat Sampel</string>
+    <string name="scanner_permission_needed">Izin kamera memungkinkan pratinjau pelat langsung, atau pilih foto / jalankan ekstraksi sampel di bawah.</string>
+    <string name="scanner_grant_camera">Aktifkan Kamera</string>
+    <string name="scanner_analyzing">Membaca spesifikasi pelat nama…</string>
+    <string name="scanner_save_to_binder">Simpan ke Binder</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash Langsung</string>
+    <string name="scanner_mode_offline">Pratinjau Spesifikasi Offline</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">Tugas Pemeliharaan Baru</string>
+    <string name="editor_edit_task">Edit Tugas Pemeliharaan</string>
+    <string name="editor_task_title">Judul tugas</string>
+    <string name="editor_task_spec">Spesifikasi bahan habis pakai atau suku cadang (mis. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Interval (bulan)</string>
+    <string name="editor_save">Simpan</string>
+    <string name="editor_cancel">Batal</string>
+    <string name="editor_delete">Hapus</string>
+    <string name="editor_new_system">Tambah Sistem Rumah</string>
+    <string name="editor_system_name">Nama sistem</string>
+    <string name="editor_system_make">Produsen / Merek</string>
+    <string name="editor_system_model">Nomor model</string>
+    <string name="editor_system_serial">Nomor seri</string>
+    <string name="editor_system_install_year">Tahun pemasangan</string>
+    <string name="editor_system_lifespan">Harapan masa pakai (tahun)</string>
+    <string name="editor_system_cost">Perkiraan biaya penggantian ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">Lindungi nilai jual kembali di setiap rumah dengan OCR pelat nama AI, sinkronisasi cloud, dan dossier pembeli.</string>
+    <string name="paywall_feat_ocr">Pemindai pelat peringkat peralatan &amp; filter Gemini 2.5 Flash</string>
+    <string name="paywall_feat_multi">Properti tak terbatas &amp; sinkronisasi cloud anggota rumah tangga</string>
+    <string name="paywall_feat_pdf">Ekspor Dossier Servis Rumah PDF Pembeli/Penjualan Kembali bermerek</string>
+    <string name="paywall_feat_capex">Prakiraan penggantian CapEx 10 tahun &amp; buku besar biaya</string>
+    <string name="paywall_plan_monthly">Bulanan</string>
+    <string name="paywall_plan_yearly">Tahunan (Nilai Terbaik)</string>
+    <string name="paywall_plan_lifetime">Buka Kunci Seumur Hidup</string>
+    <string name="paywall_cta_subscribe">Lanjutkan</string>
+    <string name="paywall_restore">Pulihkan Pembelian</string>
+    <string name="paywall_active">HearthCycle Pro aktif</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Pengaturan Almanak</string>
+    <string name="settings_property_section">Properti Aktif</string>
+    <string name="settings_add_property">Tambah Properti</string>
+    <string name="settings_property_name_hint">Nama properti (mis. Kabin Danau)</string>
+    <string name="settings_notifications_title">Pengingat Pemeliharaan</string>
+    <string name="settings_notifications_desc">Kirim pengingat yang dapat ditindaklanjuti dengan tombol Tandai Selesai &amp; Tunda 7h</string>
+    <string name="settings_test_notification">Kirim Pengingat Uji</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih Craftsman Terracotta</string>
+    <string name="settings_cloud_section">Sinkronisasi Cloud Rumah Tangga Opsional</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_pro_preview_title">Pratinjau Pro (QA / Uji Offline)</string>
+    <string name="settings_pro_preview_desc">Buka kunci tampilan Pro secara lokal untuk pengujian tanpa penagihan Play Store</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_close">Selesai</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Pengingat Pemeliharaan Musiman</string>
+    <string name="notif_channel_desc">Peringatan untuk filter rumah, anoda, dan pemeriksaan musiman yang jatuh tempo</string>
+    <string name="notif_title_due">Pemeriksaan Rumah Jatuh Tempo: %1$s</string>
+    <string name="notif_body_spec">Spesifikasi: %1$s</string>
+    <string name="widget_name">Tugas Berikutnya HearthCycle</string>
+    <string name="widget_description">Menampilkan 3 tugas pemeliharaan rumah berikutnya</string>
+    <string name="widget_empty">Semua pekerjaan musiman sudah terbaru</string>
+</resources>

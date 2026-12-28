@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Almanacco del proprietario artigiano</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanacco</string>
+    <string name="nav_systems">Impianti</string>
+    <string name="nav_binder">Registro</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Passa a Pro</string>
+    <string name="action_add_task">Aggiungi attività</string>
+    <string name="action_add_system">Aggiungi impianto</string>
+    <string name="action_scan_plate">Scansiona targhetta</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Primavera</string>
+    <string name="season_summer">Estate</string>
+    <string name="season_autumn">Autunno</string>
+    <string name="season_winter">Inverno</string>
+    <string name="season_wheel_title">Quadrante di cura stagionale</string>
+    <string name="season_tasks_remaining">%1$d in scadenza</string>
+    <string name="season_completion_pct">%1$d%% completato</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">Tutte le zone</string>
+    <string name="zone_hvac">HVAC e aria</string>
+    <string name="zone_plumbing">Idraulica e acqua</string>
+    <string name="zone_exterior">Tetto ed esterni</string>
+    <string name="zone_safety">Elettricità e sicurezza</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Segna come fatto</string>
+    <string name="task_snooze_7d">Posticipa 7g</string>
+    <string name="task_due_today">In scadenza oggi</string>
+    <string name="task_overdue_days">Scaduto da %1$d g</string>
+    <string name="task_due_in_days">Tra %1$d g</string>
+    <string name="task_every_months">Ogni %1$d mesi</string>
+    <string name="task_empty_title">Nessuna attività in questa stagione e zona</string>
+    <string name="task_empty_body">Aggiungi un controllo periodico o cambia il quadrante stagionale per ispezionare altre faccende domestiche.</string>
+    <string name="task_completed_toast">Attività registrata e prossima scadenza aggiornata</string>
+    <string name="task_snoozed_toast">Attività posticipata di 7 giorni</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Durata e timer degli impianti</string>
+    <string name="systems_header_subtitle">Curva di vita utile residua e intervalli dei materiali di consumo</string>
+    <string name="systems_rul_percent">%1$d%% di vita residua</string>
+    <string name="systems_replace_est">Sostituzione stimata %1$d</string>
+    <string name="systems_log_service">Registra intervento</string>
+    <string name="systems_consumable_label">Specifiche consumabili</string>
+    <string name="systems_health_good">In salute</string>
+    <string name="systems_health_watch">Pianifica in anticipo</string>
+    <string name="systems_health_urgent">Sostituire presto</string>
+    <string name="systems_capex_title">Previsione sostituzione CapEx</string>
+    <string name="systems_capex_pro_hint">Proiezione riserve decennale multi-immobile (Pro)</string>
+    <string name="systems_empty_title">Nessun impianto domestico tracciato</string>
+    <string name="systems_empty_body">Aggiungi caldaia, scaldabagno, tetto o pompa di sollevamento per monitorare le curve di durata.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Registro apparecchi e specifiche</string>
+    <string name="binder_search_hint">Cerca marca, modello, numero di serie o filtra…</string>
+    <string name="binder_export_csv">Esporta CSV</string>
+    <string name="binder_export_json">Esporta JSON</string>
+    <string name="binder_export_pdf">Dossier PDF</string>
+    <string name="binder_import_json">Importa backup</string>
+    <string name="binder_model_label">Modello</string>
+    <string name="binder_serial_label">Numero di serie</string>
+    <string name="binder_installed_label">Installato</string>
+    <string name="binder_warranty_label">Garanzia</string>
+    <string name="binder_empty_title">Nessun apparecchio corrispondente</string>
+    <string name="binder_empty_body">Scansiona la targhetta di un apparecchio o aggiungi la specifica del tuo primo impianto.</string>
+    <string name="export_success">File di esportazione pronto per la condivisione</string>
+    <string name="export_pro_only">Il dossier PDF della casa è una funzione di HearthCycle Pro</string>
+    <string name="import_success">Ripristinati %1$d impianti e %2$d attività</string>
+    <string name="import_error">Impossibile leggere il file di backup (formato non valido o limite di dimensioni)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Scanner targhette e specifiche</string>
+    <string name="scanner_subtitle">Inquadra caldaia, scaldabagno o adesivo del quadro elettrico: Gemini 2.5 Flash estrae marca, modello, numero di serie e specifiche del filtro.</string>
+    <string name="scanner_capture">Cattura ed estrai</string>
+    <string name="scanner_pick_photo">Scegli foto</string>
+    <string name="scanner_sample_plate">Esegui targhetta di esempio</string>
+    <string name="scanner_permission_needed">Il permesso della fotocamera consente l&apos;anteprima dal vivo, oppure scegli una foto o prova l&apos;estrazione di esempio sottostante.</string>
+    <string name="scanner_grant_camera">Abilita fotocamera</string>
+    <string name="scanner_analyzing">Lettura specifiche targhetta…</string>
+    <string name="scanner_save_to_binder">Salva nel registro</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash dal vivo</string>
+    <string name="scanner_mode_offline">Anteprima specifiche offline</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">Nuova attività di manutenzione</string>
+    <string name="editor_edit_task">Modifica attività di manutenzione</string>
+    <string name="editor_task_title">Titolo attività</string>
+    <string name="editor_task_spec">Specifica consumabile o parte (es. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Intervallo (mesi)</string>
+    <string name="editor_save">Salva</string>
+    <string name="editor_cancel">Annulla</string>
+    <string name="editor_delete">Elimina</string>
+    <string name="editor_new_system">Aggiungi impianto domestico</string>
+    <string name="editor_system_name">Nome impianto</string>
+    <string name="editor_system_make">Produttore / Marca</string>
+    <string name="editor_system_model">Numero di modello</string>
+    <string name="editor_system_serial">Numero di serie</string>
+    <string name="editor_system_install_year">Anno di installazione</string>
+    <string name="editor_system_lifespan">Durata prevista (anni)</string>
+    <string name="editor_system_cost">Costo stimato sostituzione ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">Proteggi il valore di mercato di ogni abitazione con OCR IA delle targhette, sincronizzazione cloud e dossier per acquirenti.</string>
+    <string name="paywall_feat_ocr">Scanner targhette e filtri per elettrodomestici Gemini 2.5 Flash</string>
+    <string name="paywall_feat_multi">Immobili illimitati e sincronizzazione cloud per i membri della famiglia</string>
+    <string name="paywall_feat_pdf">Esportazione dossier di servizio PDF per acquirenti o rivendita</string>
+    <string name="paywall_feat_capex">Previsioni di sostituzione CapEx decennali e registro costi</string>
+    <string name="paywall_plan_monthly">Mensile</string>
+    <string name="paywall_plan_yearly">Annuale (Miglior valore)</string>
+    <string name="paywall_plan_lifetime">Sblocco a vita</string>
+    <string name="paywall_cta_subscribe">Continua</string>
+    <string name="paywall_restore">Ripristina acquisti</string>
+    <string name="paywall_active">HearthCycle Pro è attivo</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Impostazioni almanacco</string>
+    <string name="settings_property_section">Immobile attivo</string>
+    <string name="settings_add_property">Aggiungi immobile</string>
+    <string name="settings_property_name_hint">Nome immobile (es. Casa al lago)</string>
+    <string name="settings_notifications_title">Promemoria di manutenzione</string>
+    <string name="settings_notifications_desc">Invia promemoria utili con pulsanti Segna come fatto e Posticipa 7g</string>
+    <string name="settings_test_notification">Invia promemoria di test</string>
+    <string name="settings_dynamic_color_title">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_desc">Usa la palette dello sfondo invece del terracotta artigiano</string>
+    <string name="settings_cloud_section">Sincronizzazione cloud familiare opzionale</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_sign_out">Esci</string>
+    <string name="settings_sync_now">Sincronizza ora</string>
+    <string name="settings_pro_preview_title">Anteprima Pro (Test QA / Offline)</string>
+    <string name="settings_pro_preview_desc">Sblocca le viste Pro localmente per i test senza fatturazione di Google Play</string>
+    <string name="settings_privacy_policy">Informativa sulla privacy</string>
+    <string name="settings_close">Fatto</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Promemoria manutenzione stagionale</string>
+    <string name="notif_channel_desc">Avvisi per filtri domestici, anodi e controlli stagionali in scadenza</string>
+    <string name="notif_title_due">Controllo casa in scadenza: %1$s</string>
+    <string name="notif_body_spec">Specifica: %1$s</string>
+    <string name="widget_name">Prossime attività HearthCycle</string>
+    <string name="widget_description">Mostra le tue prossime 3 faccende domestiche in arrivo</string>
+    <string name="widget_empty">Tutte le faccende stagionali sono aggiornate</string>
+</resources>

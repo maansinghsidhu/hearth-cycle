@@ -1,0 +1,16 @@
+Keep every system in your home running smoothly without expensive subscriptions or lost records. HearthCycle is an offline-first homeowner almanac combining a seasonal maintenance schedule, HVAC & water-heater lifespan timers, and an appliance serial number binder.
+
+KEY FEATURES
+• Seasonal Care Dial & System-Zone Checklist: Rotate through Spring, Summer, Autumn, and Winter tasks organized across HVAC & Air, Plumbing & Water, Roof & Exterior, and Electrical & Safety.
+• Actionable Filter & Part Reminders: Local notifications include exact part sizes (such as 16x25x1 MERV 11) plus instant "Mark Done" and "Snooze 7d" buttons.
+• Equipment Remaining-Useful-Life (RUL) Gauges: Track age, health bands, and estimated replacement years for your furnace, water heater anode rod, roof, and sump pump.
+• Appliance Spec Binder & Zero Lock-In Exports: Store model numbers, serial numbers, warranty notes, and export portable CSV or JSON backups anytime.
+• Glance Home Screen Widget: View your next 3 upcoming home chores at a glance.
+
+HEARTHCYCLE PRO (OPTIONAL)
+• Gemini 2.5 Flash Nameplate Scanner: Point your camera at a furnace, water heater, or breaker panel sticker to extract make, model, serial number, and filter specs.
+• Multi-Property Household Cloud Sync: Sync multiple homes securely across devices.
+• Buyer/Resale PDF Dossier & 10-Year CapEx Forecast: Generate a clean service dossier for home insurance or resale.
+
+PRIVACY FIRST
+Core features work 100% offline with zero ads and zero mandatory sign-up.

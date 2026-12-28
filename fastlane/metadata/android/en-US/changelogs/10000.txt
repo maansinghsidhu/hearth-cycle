@@ -1,0 +1,6 @@
+Initial release of HearthCycle v1.0.0:
+- Interactive Seasonal Care Dial & System-Zone maintenance checklist
+- Equipment Remaining-Useful-Life gauges for HVAC, water heater anode rod, roof, and sump pump
+- Actionable local notifications ("Mark Done" / "Snooze 7d") & Glance Next-3-Tasks widget
+- Appliance serial binder with CSV/JSON portability
+- Optional Pro: Gemini 2.5 Flash nameplate scanner, household cloud sync, PDF dossier & CapEx forecast

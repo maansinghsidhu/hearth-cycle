@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HearthCycle</string>
+    <string name="app_tagline">Profesyonel Ev Sahibi Almanak</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_almanac">Almanak</string>
+    <string name="nav_systems">Sistemler</string>
+    <string name="nav_binder">Klasör</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_upgrade">Yükselt</string>
+    <string name="action_add_task">Görev Ekle</string>
+    <string name="action_add_system">Sistem Ekle</string>
+    <string name="action_scan_plate">Plakayı Tara</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">İlkbahar</string>
+    <string name="season_summer">Yaz</string>
+    <string name="season_autumn">Sonbahar</string>
+    <string name="season_winter">Kış</string>
+    <string name="season_wheel_title">Mevsimsel Bakım Çarkı</string>
+    <string name="season_tasks_remaining">%1$d görev kaldı</string>
+    <string name="season_completion_pct">%1$d%% tamamlandı</string>
+
+    <!-- System Zones -->
+    <string name="zone_all">Tüm Bölgeler</string>
+    <string name="zone_hvac">HVAC ve Hava</string>
+    <string name="zone_plumbing">Tesisat ve Su</string>
+    <string name="zone_exterior">Çatı ve Dış Cephe</string>
+    <string name="zone_safety">Elektrik ve Güvenlik</string>
+
+    <!-- Task Cards & Actions -->
+    <string name="task_mark_done">Tamamlandı İşaretle</string>
+    <string name="task_snooze_7d">7 Gün Ertele</string>
+    <string name="task_due_today">Bugün yapılması gerekiyor</string>
+    <string name="task_overdue_days">%1$d gün gecikti</string>
+    <string name="task_due_in_days">%1$d gün içinde</string>
+    <string name="task_every_months">Her %1$d ayda bir</string>
+    <string name="task_empty_title">Bu mevsimde ve bölgede görev yok</string>
+    <string name="task_empty_body">Yinelenen bir kontrol ekleyin veya diğer ev işlerini incelemek için mevsimsel çarkınızı değiştirin.</string>
+    <string name="task_completed_toast">Görev kaydedildi ve sonraki son tarih ilerletildi</string>
+    <string name="task_snoozed_toast">Görev 7 gün ertelendi</string>
+
+    <!-- Systems & Lifespan -->
+    <string name="systems_header_title">Ekipman Ömrü ve Zamanlayıcılar</string>
+    <string name="systems_header_subtitle">Kalan faydalı ömür eğrileri ve sarf malzemesi aralıkları</string>
+    <string name="systems_rul_percent">%%1$d ömür kaldı</string>
+    <string name="systems_replace_est">Tahmini değişim %1$d</string>
+    <string name="systems_log_service">Servis Kaydet</string>
+    <string name="systems_consumable_label">Sarf Malzemesi Spesifikasyonu</string>
+    <string name="systems_health_good">Sağlıklı</string>
+    <string name="systems_health_watch">Önceden Planla</string>
+    <string name="systems_health_urgent">Yakında Değiştir</string>
+    <string name="systems_capex_title">CapEx Değişim Tahmini</string>
+    <string name="systems_capex_pro_hint">Çoklu mülk 10 yıllık rezerv projeksiyonu (Pro)</string>
+    <string name="systems_empty_title">Henüz takip edilen ev sistemi yok</string>
+    <string name="systems_empty_body">Ömür eğrilerini izlemek için fırınınızı, su ısıtıcınızı, çatı veya sintine pompanızı ekleyin.</string>
+
+    <!-- Binder, CameraX Scanner & Export -->
+    <string name="binder_title">Cihaz ve Şartname Klasörü</string>
+    <string name="binder_search_hint">Marka, model, seri veya filtre ara…</string>
+    <string name="binder_export_csv">CSV Dışa Aktar</string>
+    <string name="binder_export_json">JSON Dışa Aktar</string>
+    <string name="binder_export_pdf">PDF Dosyası</string>
+    <string name="binder_import_json">Yedeği İçe Aktar</string>
+    <string name="binder_model_label">Model</string>
+    <string name="binder_serial_label">Seri Numarası</string>
+    <string name="binder_installed_label">Kurulum</string>
+    <string name="binder_warranty_label">Garanti</string>
+    <string name="binder_empty_title">Eşleşen cihaz yok</string>
+    <string name="binder_empty_body">Bir cihaz derecelendirme plakasını tarayın veya ilk sistem şartnamenizi ekleyin.</string>
+    <string name="export_success">Dışa aktarma dosyası paylaşılmaya hazır</string>
+    <string name="export_pro_only">PDF Ev Servis Dosyası bir HearthCycle Pro özelliğidir</string>
+    <string name="import_success">%1$d sistem ve %2$d görev geri yüklendi</string>
+    <string name="import_error">Yedekleme dosyası okunamadı (geçersiz format veya boyut sınırı)</string>
+
+    <!-- CameraX + Gemini Nameplate Scanner -->
+    <string name="scanner_title">Derecelendirme Plakası Şartname Tarayıcı</string>
+    <string name="scanner_subtitle">Fırın, su ısıtıcısı veya sigorta paneli etiketine doğrultun — Gemini 2.5 Flash marka, model, seri ve filtre özelliklerini çıkarır.</string>
+    <string name="scanner_capture">Yakala ve Çıkar</string>
+    <string name="scanner_pick_photo">Fotoğraf Seç</string>
+    <string name="scanner_sample_plate">Örnek Plakayı Çalıştır</string>
+    <string name="scanner_permission_needed">Kamera izni canlı plaka önizlemesini etkinleştirir veya aşağıdan bir fotoğraf seçin / örnek çıkarma çalıştırın.</string>
+    <string name="scanner_grant_camera">Kamerayı Etkinleştir</string>
+    <string name="scanner_analyzing">İsim plakası özellikleri okunuyor…</string>
+    <string name="scanner_save_to_binder">Klasöre Kaydet</string>
+    <string name="scanner_mode_live">Gemini 2.5 Flash Canlı</string>
+    <string name="scanner_mode_offline">Çevrimdışı Şartname Önizlemesi</string>
+
+    <!-- Task & System Editors -->
+    <string name="editor_new_task">Yeni Bakım Görevi</string>
+    <string name="editor_edit_task">Bakım Görevini Düzenle</string>
+    <string name="editor_task_title">Görev başlığı</string>
+    <string name="editor_task_spec">Sarf malzemesi veya parça şartnamesi (örn. 16x25x1 MERV 11)</string>
+    <string name="editor_task_interval">Aralık (ay)</string>
+    <string name="editor_save">Kaydet</string>
+    <string name="editor_cancel">İptal</string>
+    <string name="editor_delete">Sil</string>
+    <string name="editor_new_system">Ev Sistemi Ekle</string>
+    <string name="editor_system_name">Sistem adı</string>
+    <string name="editor_system_make">Üretici / Marka</string>
+    <string name="editor_system_model">Model numarası</string>
+    <string name="editor_system_serial">Seri numarası</string>
+    <string name="editor_system_install_year">Kurulum yılı</string>
+    <string name="editor_system_lifespan">Beklenen ömür (yıl)</string>
+    <string name="editor_system_cost">Tahmini değişim maliyeti ($)</string>
+
+    <!-- Paywall (Google Play Billing v8) -->
+    <string name="paywall_title">HearthCycle Pro</string>
+    <string name="paywall_subtitle">AI isim plakası OCR, bulut senkronizasyonu ve alıcı dosyaları ile her evde yeniden satış değerini koruyun.</string>
+    <string name="paywall_feat_ocr">Gemini 2.5 Flash cihaz derecelendirme plakası ve filtre tarayıcı</string>
+    <string name="paywall_feat_multi">Sınırsız mülk ve hanehalkı üyesi bulut senkronizasyonu</string>
+    <string name="paywall_feat_pdf">Markalı Alıcı/Yeniden Satış PDF Ev Servis Dosyası dışa aktarımı</string>
+    <string name="paywall_feat_capex">10 yıllık CapEx değişim tahmini ve maliyet defteri</string>
+    <string name="paywall_plan_monthly">Aylık</string>
+    <string name="paywall_plan_yearly">Yıllık (En İyi Değer)</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Kilidi Aç</string>
+    <string name="paywall_cta_subscribe">Devam Et</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_active">HearthCycle Pro aktif</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Almanak Ayarları</string>
+    <string name="settings_property_section">Aktif Mülk</string>
+    <string name="settings_add_property">Mülk Ekle</string>
+    <string name="settings_property_name_hint">Mülk adı (örn. Göl Evi)</string>
+    <string name="settings_notifications_title">Bakım Hatırlatıcıları</string>
+    <string name="settings_notifications_desc">Tamamlandı İşaretle ve 7 Gün Ertele düğmeleriyle eyleme geçirilebilir hatırlatıcılar gönder</string>
+    <string name="settings_test_notification">Test Hatırlatıcısı Gönder</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Craftsman Terracotta yerine duvar kağıdı paletini kullan</string>
+    <string name="settings_cloud_section">İsteğe Bağlı Hanehalkı Bulut Senkronizasyonu</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_pro_preview_title">Pro Önizleme (QA / Çevrimdışı Test)</string>
+    <string name="settings_pro_preview_desc">Play Store faturalandırması olmadan test için Pro görünümlerinin kilidini yerel olarak aç</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_close">Bitti</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_name">Mevsimsel Bakım Hatırlatıcıları</string>
+    <string name="notif_channel_desc">Gelen ev filtreleri, anotlar ve mevsimsel kontroller için uyarılar</string>
+    <string name="notif_title_due">Ev Kontrolü Zamanı: %1$s</string>
+    <string name="notif_body_spec">Şartname: %1$s</string>
+    <string name="widget_name">HearthCycle Sonraki Görevler</string>
+    <string name="widget_description">Sonraki 3 yaklaşan ev bakım görevinizi gösterir</string>
+    <string name="widget_empty">Tüm mevsimsel işler güncel</string>
+</resources>

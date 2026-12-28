@@ -1,0 +1,6 @@
+Lançamento inicial do HearthCycle v1.0.0:
+- Disco de cuidado sazonal interativo e lista de verificação de manutenção por zonas
+- Medidores de vida útil restante para HVAC, ânodo, telhado e bomba de poço
+- Notificaciones locais acionáveis ("Concluir" / "Adiar 7d") e widget Glance
+- Pasta de eletrodomésticos com portabilidade CSV/JSON
+- Opcional Pro: scanner de placa Gemini 2.5 Flash, sincronização em nuvem, dossiê em PDF e previsão CapEx

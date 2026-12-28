@@ -1,0 +1,16 @@
+Mantén cada sistema de tu hogar funcionando sin problemas ni suscripciones costosas o registros perdidos. HearthCycle es un almanaque para propietarios enfocado en el funcionamiento sin conexión, que combina un calendario de mantenimiento estacional, temporizadores de vida útil de HVAC y calentadores de agua, y una carpeta de números de serie de electrodomésticos.
+
+CARACTERÍSTICAS PRINCIPALES
+• Esfera de Cuidado Estacional y Lista de Zonas: Rota entre tareas de Primavera, Verano, Otoño e Invierno organizadas en Clima y Aire, Fontanería y Agua, Tejado y Exterior, y Electricidad y Seguridad.
+• Recordatorios Accionables de Filtros y Piezas: Las notificaciones locales incluyen tamaños exactos de piezas (como 16x25x1 MERV 11) además de botones instantáneos de "Marcar Hecho" y "Posponer 7d".
+• Medidores de Vida Útil Restante (RUL): Rastrea la antigüedad, bandas de salud y años estimados de reemplazo para tu calefacción, varilla de ánodo del calentador de agua, tejado y bomba de achique.
+• Carpeta de Especificaciones y Exportación Sin Ataduras: Guarda números de modelo, números de serie, notas de garantía y exporta respaldos portátiles en CSV o JSON en cualquier momento.
+• Widget de Pantalla de Inicio Glance: Consulta tus próximas 3 tareas del hogar de un vistazo.
+
+HEARTHCYCLE PRO (OPCIONAL)
+• Escáner de Placa con Gemini 2.5 Flash: Apunta tu cámara al adhesivo de la calefacción, calentador de agua o cuadro eléctrico para extraer marca, modelo, número de serie y especificaciones de filtros.
+• Sincronización en la Nube Multipropiedad: Sincroniza múltiples hogares de forma segura entre dispositivos.
+• Dosier de Servicio en PDF para Compradores/Reventa y Pronóstico CapEx a 10 Años: Genera un dosier de servicio limpio para seguros de hogar o reventa.
+
+PRIVACIDAD PRIMERO
+Las funciones principales funcionan 100% sin conexión, sin anuncios y sin registro obligatorio.

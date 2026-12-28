@@ -1,0 +1,16 @@
+Halten Sie jedes System in Ihrem Haus reibungslos am Laufen – ganz ohne teure Abonnements oder verlorene Unterlagen. HearthCycle ist ein offline-fähiger Hausbesitzer-Almanach, der einen saisonalen Wartungsplan, Lebensdauer-Timer für Heizung und Warmwasser sowie einen Ordner für Geräteserenummern kombiniert.
+
+HAUPTFUNKTIONEN
+• Saisonales Pflege-Rad & Zonen-Checkliste : Rotieren Sie durch Frühlings-, Sommer-, Herbst- und Winteraufgaben in den Bereichen Klima & Luft, Sanitär & Wasser, Dach & Außenbereich sowie Elektrik & Sicherheit.
+• Umsetzbare Filter- & Teile-Erinnerungen : Benachrichtigungen enthalten genaue Spezifikationen (z. B. 16x25x1 MERV 11) mit direkten „Erledigt“- und „7T pausieren“-Schaltflächen.
+• Restlebensdauer-Anzeigen (RUL) : Überwachen Sie Alter, Zustand und geschätztes Austauschjahr für Heizung, Opferanode, Dach und Pumpe.
+• Geräteordner & CSV/JSON-Export : Speichern Sie Modellnummern, Seriennummern, Garantienotizen und exportieren Sie jederzeit tragbare Backups.
+• Glance Startseiten-Widget : Sehen Sie Ihre nächsten 3 Hausarbeiten auf einen Blick.
+
+HEARTHCYCLE PRO (OPTIONAL)
+• Gemini 2.5 Flash Typenschild-Scanner : Richten Sie die Kamera auf das Typenschild, um Marke, Modell, Seriennummer und Filter zu extrahieren.
+• Cloud-Synchronisierung für mehrere Immobilien : Synchronisieren Sie mehrere Häuser sicher über Geräte hinweg.
+• PDF-Hauswartungsdossier für Käufer & CapEx-Prognose : Generieren Sie ein sauberes Dossier für Versicherungen oder Wiederverkauf.
+
+DATENSCHUTZ AN ERSTER STELLE
+Kernfunktionen funktionieren zu 100 % offline ohne Werbung und ohne Registrierungszwang.
