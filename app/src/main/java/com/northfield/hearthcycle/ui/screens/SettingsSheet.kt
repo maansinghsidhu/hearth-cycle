@@ -1,7 +1,12 @@
 package com.northfield.hearthcycle.ui.screens
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -40,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.northfield.hearthcycle.BuildConfig
 import com.northfield.hearthcycle.R
 import com.northfield.hearthcycle.domain.model.AppTier
@@ -64,6 +70,30 @@ fun SettingsSheet(
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var newPropertyName by rememberSaveable { mutableStateOf("") }
+    var pendingTestNotif by rememberSaveable { mutableStateOf(false) }
+
+    val notifPermLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                onToggleNotifications(true)
+                if (pendingTestNotif) {
+                    onTestNotification()
+                }
+            }
+            pendingTestNotif = false
+        }
+
+    fun requestNotifPermissionIfNeeded(andTest: Boolean): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+        val granted =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            pendingTestNotif = andTest
+            notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        return granted
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -84,47 +114,16 @@ fun SettingsSheet(
                 style = MaterialTheme.typography.titleLarge,
             )
 
-            Text(
-                text = stringResource(R.string.settings_property_section),
-                style = MaterialTheme.typography.titleSmall,
+            PropertySelectorSection(
+                state = state,
+                newPropertyName = newPropertyName,
+                onNewPropertyNameChange = { newPropertyName = it },
+                onSelectProperty = onSelectProperty,
+                onAddProperty = {
+                    onAddProperty(newPropertyName, "Secondary Home", LocalDate.now().year)
+                    newPropertyName = ""
+                },
             )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                state.properties.forEach { prop ->
-                    FilterChip(
-                        selected = prop.id == state.activePropertyId,
-                        onClick = { onSelectProperty(prop.id) },
-                        label = { Text(prop.name) },
-                    )
-                }
-            }
-
-            if (state.effectiveTier == AppTier.PRO) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    OutlinedTextField(
-                        value = newPropertyName,
-                        onValueChange = { newPropertyName = it },
-                        label = { Text(stringResource(R.string.settings_property_name_hint)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_new_property"),
-                    )
-                    Button(
-                        onClick = {
-                            onAddProperty(newPropertyName, "Secondary Home", LocalDate.now().year)
-                            newPropertyName = ""
-                        },
-                        enabled = newPropertyName.isNotBlank(),
-                        modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_property"),
-                    ) {
-                        Text(stringResource(R.string.settings_add_property))
-                    }
-                }
-            }
 
             HorizontalDivider()
 
@@ -132,12 +131,20 @@ fun SettingsSheet(
                 title = stringResource(R.string.settings_notifications_title),
                 subtitle = stringResource(R.string.settings_notifications_desc),
                 checked = state.preferences.notificationsEnabled,
-                onCheckedChange = onToggleNotifications,
+                onCheckedChange = { enabled ->
+                    if (!enabled || requestNotifPermissionIfNeeded(andTest = false)) {
+                        onToggleNotifications(enabled)
+                    }
+                },
                 tag = "switch_notifications",
             )
 
             OutlinedButton(
-                onClick = onTestNotification,
+                onClick = {
+                    if (requestNotifPermissionIfNeeded(andTest = true)) {
+                        onTestNotification()
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_test_notification"),
             ) {
                 Text(stringResource(R.string.settings_test_notification))
@@ -153,41 +160,12 @@ fun SettingsSheet(
 
             HorizontalDivider()
 
-            Text(
-                text = stringResource(R.string.settings_cloud_section),
-                style = MaterialTheme.typography.titleSmall,
+            CloudSyncSection(
+                state = state,
+                onSignInGoogle = onSignInGoogle,
+                onSignOut = onSignOut,
+                onSyncNow = onSyncNow,
             )
-            Text(
-                text = "Status: ${state.syncState.name} · ${state.preferences.signedInEmail ?: "Local-only"}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (state.preferences.signedInUid == null) {
-                    OutlinedButton(
-                        onClick = onSignInGoogle,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_google_sign_in"),
-                    ) {
-                        Text(stringResource(R.string.settings_sign_in_google))
-                    }
-                } else {
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    ) {
-                        Text(stringResource(R.string.settings_sign_out))
-                    }
-                }
-                Button(
-                    onClick = onSyncNow,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_sync_now"),
-                ) {
-                    Text(stringResource(R.string.settings_sync_now))
-                }
-            }
 
             HorizontalDivider()
 
@@ -225,6 +203,99 @@ fun SettingsSheet(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PropertySelectorSection(
+    state: HearthCycleUiState,
+    newPropertyName: String,
+    onNewPropertyNameChange: (String) -> Unit,
+    onSelectProperty: (String) -> Unit,
+    onAddProperty: () -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.settings_property_section),
+        style = MaterialTheme.typography.titleSmall,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        state.properties.forEach { prop ->
+            FilterChip(
+                selected = prop.id == state.activePropertyId,
+                onClick = { onSelectProperty(prop.id) },
+                label = { Text(prop.name) },
+            )
+        }
+    }
+
+    if (state.effectiveTier == AppTier.PRO) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedTextField(
+                value = newPropertyName,
+                onValueChange = onNewPropertyNameChange,
+                label = { Text(stringResource(R.string.settings_property_name_hint)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_new_property"),
+            )
+            Button(
+                onClick = onAddProperty,
+                enabled = newPropertyName.isNotBlank(),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_property"),
+            ) {
+                Text(stringResource(R.string.settings_add_property))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CloudSyncSection(
+    state: HearthCycleUiState,
+    onSignInGoogle: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncNow: () -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.settings_cloud_section),
+        style = MaterialTheme.typography.titleSmall,
+    )
+    Text(
+        text = "Status: ${state.syncState.name} · ${state.preferences.signedInEmail ?: "Local-only"}",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (state.preferences.signedInUid == null) {
+            OutlinedButton(
+                onClick = onSignInGoogle,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_google_sign_in"),
+            ) {
+                Text(stringResource(R.string.settings_sign_in_google))
+            }
+        } else {
+            OutlinedButton(
+                onClick = onSignOut,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.settings_sign_out))
+            }
+        }
+        Button(
+            onClick = onSyncNow,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_sync_now"),
+        ) {
+            Text(stringResource(R.string.settings_sync_now))
         }
     }
 }

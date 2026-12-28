@@ -176,6 +176,11 @@ class HearthCycleViewModel @JvmOverloads constructor(
         billingRepository.reconcileOnResume()
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        billingRepository.close()
+    }
+
     fun selectTab(tab: HearthTab) {
         navState.update { it.copy(activeTab = tab) }
     }
@@ -241,23 +246,24 @@ class HearthCycleViewModel @JvmOverloads constructor(
     ) {
         if (title.isBlank()) return
         viewModelScope.launch {
-            val propId = uiState.value.activePropertyId
+            val existing = existingId?.let { id -> uiState.value.tasks.firstOrNull { it.id == id } }
+            val propId = existing?.propertyId ?: uiState.value.activePropertyId
             val safeMonths = intervalMonths.coerceIn(1, 120)
             val today = LocalDate.now()
             val task =
                 MaintenanceTask(
                     id = existingId ?: "task-${System.currentTimeMillis()}",
                     propertyId = propId,
-                    systemId = systemId,
+                    systemId = systemId ?: existing?.systemId,
                     title = title.trim(),
                     zone = zone,
                     season = season,
                     consumableSpec = consumableSpec.trim(),
                     intervalMonths = safeMonths,
-                    nextDueEpochDay = today.plusMonths(safeMonths.toLong()).toEpochDay(),
-                    lastCompletedEpochDay = null,
-                    completedCount = 0,
-                    reminderEnabled = true,
+                    nextDueEpochDay = existing?.nextDueEpochDay ?: today.plusMonths(safeMonths.toLong()).toEpochDay(),
+                    lastCompletedEpochDay = existing?.lastCompletedEpochDay,
+                    completedCount = existing?.completedCount ?: 0,
+                    reminderEnabled = existing?.reminderEnabled ?: true,
                 )
             homeRepository.upsertTask(task)
             HearthCycleWidget.refreshAll(getApplication())
@@ -295,7 +301,8 @@ class HearthCycleViewModel @JvmOverloads constructor(
     ) {
         if (name.isBlank()) return
         viewModelScope.launch {
-            val propId = uiState.value.activePropertyId
+            val existing = existingId?.let { id -> uiState.value.systems.firstOrNull { it.id == id } }
+            val propId = existing?.propertyId ?: uiState.value.activePropertyId
             val system =
                 HomeSystem(
                     id = existingId ?: "sys-${System.currentTimeMillis()}",
@@ -309,9 +316,9 @@ class HearthCycleViewModel @JvmOverloads constructor(
                     installYear = installYear.coerceIn(1950, LocalDate.now().year + 1),
                     expectedLifespanYears = expectedLifespanYears.coerceIn(1, 80),
                     replacementCostUsd = replacementCostUsd.coerceAtLeast(0),
-                    warrantyNote = warrantyNote.trim(),
-                    lastServicedEpochDay = LocalDate.now().toEpochDay(),
-                    notes = notes.trim(),
+                    warrantyNote = warrantyNote.trim().ifBlank { existing?.warrantyNote.orEmpty() },
+                    lastServicedEpochDay = existing?.lastServicedEpochDay ?: LocalDate.now().toEpochDay(),
+                    notes = notes.trim().ifBlank { existing?.notes.orEmpty() },
                 )
             homeRepository.upsertSystem(system)
             navState.update { it.copy(statusMessage = "Saved ${system.name}") }

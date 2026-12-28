@@ -28,6 +28,9 @@
 
 # WorkManager & Notification Receivers
 -keep class com.northfield.hearthcycle.notifications.** { *; }
+-keep class com.northfield.hearthcycle.notifications.ReminderCheckWorker {
+    <init>(...);
+}
 
 # Play Billing Library v8
 -keep class com.android.billingclient.api.** { *; }

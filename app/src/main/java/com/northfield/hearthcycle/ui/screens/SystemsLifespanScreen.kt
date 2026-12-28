@@ -1,5 +1,6 @@
 package com.northfield.hearthcycle.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -162,7 +163,6 @@ private fun SystemLifespanCard(
         }
 
     Surface(
-        onClick = onEditSystem,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
@@ -172,34 +172,36 @@ private fun SystemLifespanCard(
             .testTag("sys_card_${sys.id}"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Column(modifier = Modifier.fillMaxWidth().clickable(onClick = onEditSystem)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = sys.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = healthLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = sys.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 2,
+                    text = "${sys.manufacturer} · ${sys.modelNumber}",
+                    style = HearthSpecMonoStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = healthLabel,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
             }
-
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "${sys.manufacturer} · ${sys.modelNumber}",
-                style = HearthSpecMonoStyle,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
             Spacer(modifier = Modifier.height(10.dp))
 
             ComponentRulGaugeCanvas(
@@ -245,7 +247,11 @@ private fun SystemLifespanCard(
             ) {
                 Icon(Icons.Rounded.Handyman, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.systems_log_service), maxLines = 1)
+                Text(
+                    text = stringResource(R.string.systems_log_service),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -258,7 +264,8 @@ private fun CapExForecastCard(
     onOpenPaywall: () -> Unit,
 ) {
     Surface(
-        onClick = { if (!isPro) onOpenPaywall() },
+        onClick = onOpenPaywall,
+        enabled = !isPro,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier =

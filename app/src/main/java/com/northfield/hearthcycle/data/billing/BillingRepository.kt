@@ -107,8 +107,12 @@ class BillingRepository(
         if (!billingClient.isReady) {
             connectAndRefresh()
         } else {
-            queryActivePurchases()
+            queryActivePurchases(userInitiatedRestore = true)
         }
+    }
+
+    fun close() {
+        runCatching { billingClient.endConnection() }
     }
 
     fun launchPurchase(
@@ -135,7 +139,12 @@ class BillingRepository(
             BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
                 .build()
-        billingClient.launchBillingFlow(activity, flowParams)
+        val flowResult = billingClient.launchBillingFlow(activity, flowParams)
+        if (flowResult.responseCode != BillingClient.BillingResponseCode.OK) {
+            _state.update {
+                it.copy(statusMessage = flowResult.debugMessage.ifBlank { "Unable to open Google Play checkout" })
+            }
+        }
     }
 
     override fun onPurchasesUpdated(
@@ -216,15 +225,22 @@ class BillingRepository(
         _state.update { it.copy(plans = updated) }
     }
 
-    private fun queryActivePurchases() {
+    private fun queryActivePurchases(userInitiatedRestore: Boolean = false) {
         val ownedPro = mutableSetOf<String>()
         var pendingSeen = false
 
         fun finishCheck() {
+            val restoreMsg =
+                when {
+                    pendingSeen -> "Purchase pending confirmation from Google Play"
+                    userInitiatedRestore && ownedPro.isEmpty() -> "No active Google Play Pro purchases found"
+                    else -> null
+                }
             _state.update {
                 it.copy(
                     hasPlayProEntitlement = ownedPro.isNotEmpty(),
                     hasPendingPurchase = pendingSeen,
+                    statusMessage = restoreMsg ?: it.statusMessage,
                 )
             }
         }
@@ -291,7 +307,13 @@ class BillingRepository(
                 AcknowledgePurchaseParams.newBuilder()
                     .setPurchaseToken(purchase.purchaseToken)
                     .build()
-            billingClient.acknowledgePurchase(params) {}
+            billingClient.acknowledgePurchase(params) { ackResult ->
+                if (ackResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                    _state.update {
+                        it.copy(statusMessage = ackResult.debugMessage.ifBlank { "Purchase confirmation pending" })
+                    }
+                }
+            }
         }
     }
 
