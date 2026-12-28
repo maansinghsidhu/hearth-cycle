@@ -39,7 +39,11 @@ appId: com.northfield.hearthcycle
 - swipe:
     start: "8%, 78%"
     end: "8%, 35%"
-- extendedWaitUntil:
-    visible: "Clean Dryer Vent"
-    timeout: 8000
+- scrollUntilVisible:
+    element: "Clean Dryer Vent"
+    direction: DOWN
+    timeout: 20000
+    speed: 40
+    centerElement: true
+- assertVisible: "Clean Dryer Vent"
 - takeScreenshot: maestro-artifacts/01-seasonal-task-checklist

@@ -10,12 +10,29 @@ appId: com.northfield.hearthcycle
     id: tab_systems
 - extendedWaitUntil:
     visible:
-      id: sys_card_sys-hvac-furnace
-    timeout: 8000
+      id: list_systems
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: btn_log_service_sys-hvac-furnace
+    direction: DOWN
+    timeout: 20000
+    speed: 40
+    visibilityPercentage: 100
+    centerElement: true
+- assertVisible:
+    id: sys_card_sys-hvac-furnace
 - assertVisible:
     id: gauge_sys-hvac-furnace
 - tapOn:
     id: btn_log_service_sys-hvac-furnace
+- scrollUntilVisible:
+    element:
+      id: btn_add_system
+    direction: UP
+    timeout: 20000
+    speed: 40
+    centerElement: true
 - tapOn:
     id: btn_add_system
 - extendedWaitUntil:
@@ -40,7 +57,11 @@ appId: com.northfield.hearthcycle
 - hideKeyboard
 - tapOn:
     id: btn_save_system
-- extendedWaitUntil:
-    visible: "Basement Dehumidifier"
-    timeout: 8000
+- scrollUntilVisible:
+    element: "Basement Dehumidifier"
+    direction: DOWN
+    timeout: 20000
+    speed: 40
+    centerElement: true
+- assertVisible: "Basement Dehumidifier"
 - takeScreenshot: maestro-artifacts/02-hvac-lifespan-timer
