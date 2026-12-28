@@ -59,6 +59,15 @@ import com.northfield.hearthcycle.ui.viewmodel.HearthCycleUiState
 import com.northfield.hearthcycle.ui.viewmodel.HearthCycleViewModel
 import com.northfield.hearthcycle.ui.viewmodel.HearthTab
 
+private enum class ActiveModalType {
+    NONE,
+    TASK_EDITOR,
+    SYSTEM_EDITOR,
+    SCANNER,
+    PAYWALL,
+    SETTINGS,
+}
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun HearthCycleAppRoot(
@@ -69,13 +78,8 @@ fun HearthCycleAppRoot(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    var showTaskEditor by rememberSaveable { mutableStateOf(false) }
-    var editingTaskId by rememberSaveable { mutableStateOf<String?>(null) }
-    var showSystemEditor by rememberSaveable { mutableStateOf(false) }
-    var editingSystemId by rememberSaveable { mutableStateOf<String?>(null) }
-    var showScannerSheet by rememberSaveable { mutableStateOf(false) }
-    var showPaywallSheet by rememberSaveable { mutableStateOf(false) }
-    var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
+    var activeModal by rememberSaveable { mutableStateOf(ActiveModalType.NONE) }
+    var editingRecordId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val importBackupLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -102,8 +106,8 @@ fun HearthCycleAppRoot(
             AlmanacTopBar(
                 propertyName = activeProperty?.name ?: stringResource(R.string.app_name),
                 isPro = state.effectiveTier == AppTier.PRO,
-                onOpenPaywall = { showPaywallSheet = true },
-                onOpenSettings = { showSettingsSheet = true },
+                onOpenPaywall = { activeModal = ActiveModalType.PAYWALL },
+                onOpenSettings = { activeModal = ActiveModalType.SETTINGS },
             )
         },
         bottomBar = {
@@ -121,15 +125,15 @@ fun HearthCycleAppRoot(
                     state = state,
                     viewModel = viewModel,
                     onEditTask = { id ->
-                        editingTaskId = id
-                        showTaskEditor = true
+                        editingRecordId = id
+                        activeModal = ActiveModalType.TASK_EDITOR
                     },
                     onEditSystem = { id ->
-                        editingSystemId = id
-                        showSystemEditor = true
+                        editingRecordId = id
+                        activeModal = ActiveModalType.SYSTEM_EDITOR
                     },
-                    onOpenScanner = { showScannerSheet = true },
-                    onOpenPaywall = { showPaywallSheet = true },
+                    onOpenScanner = { activeModal = ActiveModalType.SCANNER },
+                    onOpenPaywall = { activeModal = ActiveModalType.PAYWALL },
                     onImportJson = {
                         importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
                     },
@@ -139,22 +143,12 @@ fun HearthCycleAppRoot(
     }
 
     HearthCycleModals(
+        activeModal = activeModal,
+        editingRecordId = editingRecordId,
         state = state,
         viewModel = viewModel,
         activity = activity,
-        showTaskEditor = showTaskEditor,
-        editingTaskId = editingTaskId,
-        onDismissTaskEditor = { showTaskEditor = false },
-        showSystemEditor = showSystemEditor,
-        editingSystemId = editingSystemId,
-        onDismissSystemEditor = { showSystemEditor = false },
-        showScannerSheet = showScannerSheet,
-        onDismissScanner = { showScannerSheet = false },
-        showPaywallSheet = showPaywallSheet,
-        onOpenPaywall = { showPaywallSheet = true },
-        onDismissPaywall = { showPaywallSheet = false },
-        showSettingsSheet = showSettingsSheet,
-        onDismissSettings = { showSettingsSheet = false },
+        onChangeModal = { next -> activeModal = next },
     )
 }
 
@@ -211,113 +205,103 @@ private fun HearthTabContent(
 
 @Composable
 private fun HearthCycleModals(
+    activeModal: ActiveModalType,
+    editingRecordId: String?,
     state: HearthCycleUiState,
     viewModel: HearthCycleViewModel,
     activity: Activity?,
-    showTaskEditor: Boolean,
-    editingTaskId: String?,
-    onDismissTaskEditor: () -> Unit,
-    showSystemEditor: Boolean,
-    editingSystemId: String?,
-    onDismissSystemEditor: () -> Unit,
-    showScannerSheet: Boolean,
-    onDismissScanner: () -> Unit,
-    showPaywallSheet: Boolean,
-    onOpenPaywall: () -> Unit,
-    onDismissPaywall: () -> Unit,
-    showSettingsSheet: Boolean,
-    onDismissSettings: () -> Unit,
+    onChangeModal: (ActiveModalType) -> Unit,
 ) {
-    if (showTaskEditor) {
-        val editingTask = state.tasks.firstOrNull { it.id == editingTaskId }
-        TaskEditorSheet(
-            existing = editingTask,
-            defaultSeason = state.selectedSeason,
-            systems = state.systems,
-            onSave = { title, zone, season, spec, months, systemId ->
-                viewModel.saveTask(editingTask?.id, title, zone, season, spec, months, systemId)
-                onDismissTaskEditor()
-            },
-            onDelete =
-                editingTask?.let { task ->
-                    {
-                        viewModel.deleteRecord(isTask = true, id = task.id)
-                        onDismissTaskEditor()
-                    }
+    when (activeModal) {
+        ActiveModalType.NONE -> Unit
+        ActiveModalType.TASK_EDITOR -> {
+            val editingTask = state.tasks.firstOrNull { it.id == editingRecordId }
+            TaskEditorSheet(
+                existing = editingTask,
+                defaultSeason = state.selectedSeason,
+                systems = state.systems,
+                onSave = { title, zone, season, spec, months, systemId ->
+                    viewModel.saveTask(editingTask?.id, title, zone, season, spec, months, systemId)
+                    onChangeModal(ActiveModalType.NONE)
                 },
-            onDismiss = onDismissTaskEditor,
-        )
-    }
-    if (showSystemEditor) {
-        val editingSystem = state.systems.firstOrNull { it.id == editingSystemId }
-        SystemEditorSheet(
-            existing = editingSystem,
-            onSave = { name, zone, mfg, model, serial, spec, year, life, cost, warranty ->
-                viewModel.saveSystem(
-                    existingId = editingSystem?.id,
-                    name = name,
-                    zone = zone,
-                    manufacturer = mfg,
-                    modelNumber = model,
-                    serialNumber = serial,
-                    consumableSpec = spec,
-                    installYear = year,
-                    expectedLifespanYears = life,
-                    replacementCostUsd = cost,
-                    warrantyNote = warranty,
-                )
-                onDismissSystemEditor()
-            },
-            onDelete =
-                editingSystem?.let { sys ->
-                    {
-                        viewModel.deleteRecord(isTask = false, id = sys.id)
-                        onDismissSystemEditor()
-                    }
+                onDelete =
+                    editingTask?.let { task ->
+                        {
+                            viewModel.deleteRecord(isTask = true, id = task.id)
+                            onChangeModal(ActiveModalType.NONE)
+                        }
+                    },
+                onDismiss = { onChangeModal(ActiveModalType.NONE) },
+            )
+        }
+        ActiveModalType.SYSTEM_EDITOR -> {
+            val editingSystem = state.systems.firstOrNull { it.id == editingRecordId }
+            SystemEditorSheet(
+                existing = editingSystem,
+                onSave = { name, zone, mfg, model, serial, spec, year, life, cost, warranty ->
+                    viewModel.saveSystem(
+                        existingId = editingSystem?.id,
+                        name = name,
+                        zone = zone,
+                        manufacturer = mfg,
+                        modelNumber = model,
+                        serialNumber = serial,
+                        consumableSpec = spec,
+                        installYear = year,
+                        expectedLifespanYears = life,
+                        replacementCostUsd = cost,
+                        warrantyNote = warranty,
+                    )
+                    onChangeModal(ActiveModalType.NONE)
                 },
-            onDismiss = onDismissSystemEditor,
-        )
-    }
-    if (showScannerSheet) {
-        NameplateScannerSheet(
-            isPro = state.effectiveTier == AppTier.PRO,
-            isScanning = state.isScanningPlate,
-            scanResult = state.latestScanResult,
-            onAnalyzeBitmap = { bmp, preset -> viewModel.analyzeNameplate(bmp, preset) },
-            onSaveToBinder = viewModel::saveScannedPlateToBinder,
-            onOpenPaywall = {
-                onDismissScanner()
-                onOpenPaywall()
-            },
-            onDismiss = {
-                viewModel.clearTransient(scan = true)
-                onDismissScanner()
-            },
-        )
-    }
-    if (showPaywallSheet) {
-        ProPaywallSheet(
-            isPro = state.effectiveTier == AppTier.PRO,
-            billingState = state.billingState,
-            onPurchase = { productId -> activity?.let { viewModel.purchasePro(it, productId) } },
-            onRestore = viewModel::restorePurchases,
-            onDismiss = onDismissPaywall,
-        )
-    }
-    if (showSettingsSheet) {
-        SettingsSheet(
-            state = state,
-            onSelectProperty = viewModel::selectProperty,
-            onAddProperty = viewModel::addProperty,
-            onToggleNotifications = { enabled -> viewModel.updateToggle(notifications = enabled) },
-            onTestNotification = viewModel::triggerTestReminderNotification,
-            onToggleDynamicColor = { enabled -> viewModel.updateToggle(dynamicColor = enabled) },
-            onToggleDebugPro = { enabled -> viewModel.updateToggle(debugProPreview = enabled) },
-            onSignInGoogle = { viewModel.performCloudAction(CloudAction.SIGN_IN, activity) },
-            onSignOut = { viewModel.performCloudAction(CloudAction.SIGN_OUT) },
-            onSyncNow = { viewModel.performCloudAction(CloudAction.SYNC) },
-            onDismiss = onDismissSettings,
-        )
+                onDelete =
+                    editingSystem?.let { sys ->
+                        {
+                            viewModel.deleteRecord(isTask = false, id = sys.id)
+                            onChangeModal(ActiveModalType.NONE)
+                        }
+                    },
+                onDismiss = { onChangeModal(ActiveModalType.NONE) },
+            )
+        }
+        ActiveModalType.SCANNER ->
+            NameplateScannerSheet(
+                isPro = state.effectiveTier == AppTier.PRO,
+                isScanning = state.isScanningPlate,
+                scanResult = state.latestScanResult,
+                onAnalyzeBitmap = { bmp, preset -> viewModel.analyzeNameplate(bmp, preset) },
+                onSaveToBinder = { scan ->
+                    viewModel.saveScannedPlateToBinder(scan)
+                    onChangeModal(ActiveModalType.NONE)
+                },
+                onOpenPaywall = { onChangeModal(ActiveModalType.PAYWALL) },
+                onDismiss = {
+                    viewModel.clearTransient(scan = true)
+                    onChangeModal(ActiveModalType.NONE)
+                },
+            )
+        ActiveModalType.PAYWALL ->
+            ProPaywallSheet(
+                isPro = state.effectiveTier == AppTier.PRO,
+                billingState = state.billingState,
+                onPurchase = { productId -> activity?.let { viewModel.purchasePro(it, productId) } },
+                onRestore = viewModel::restorePurchases,
+                onDismiss = { onChangeModal(ActiveModalType.NONE) },
+            )
+        ActiveModalType.SETTINGS ->
+            SettingsSheet(
+                state = state,
+                onSelectProperty = viewModel::selectProperty,
+                onAddProperty = viewModel::addProperty,
+                onToggleNotifications = { enabled -> viewModel.updateToggle(notifications = enabled) },
+                onTestNotification = viewModel::triggerTestReminderNotification,
+                onToggleDynamicColor = { enabled -> viewModel.updateToggle(dynamicColor = enabled) },
+                onToggleDebugPro = { enabled -> viewModel.updateToggle(debugProPreview = enabled) },
+                onSignInGoogle = { viewModel.performCloudAction(CloudAction.SIGN_IN, activity) },
+                onSignOut = { viewModel.performCloudAction(CloudAction.SIGN_OUT) },
+                onSyncNow = { viewModel.performCloudAction(CloudAction.SYNC) },
+                onDismiss = { onChangeModal(ActiveModalType.NONE) },
+            )
     }
 }
 
