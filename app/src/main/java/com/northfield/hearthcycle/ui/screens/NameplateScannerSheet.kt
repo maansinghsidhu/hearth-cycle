@@ -104,12 +104,12 @@ fun NameplateScannerSheet(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("sheet_nameplate_scanner"),
+            Modifier
+                .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .testTag("sheet_nameplate_scanner"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(text = stringResource(R.string.scanner_title), style = MaterialTheme.typography.titleLarge)
@@ -279,11 +279,11 @@ private fun ScannedPlateResultCard(
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text =
-                    if (scanResult.usedLiveAi) {
-                        stringResource(R.string.scanner_mode_live)
-                    } else {
-                        stringResource(R.string.scanner_mode_offline)
-                    },
+                if (scanResult.usedLiveAi) {
+                    stringResource(R.string.scanner_mode_live)
+                } else {
+                    stringResource(R.string.scanner_mode_offline)
+                },
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
             )

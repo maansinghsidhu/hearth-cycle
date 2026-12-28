@@ -71,12 +71,12 @@ fun SettingsSheet(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("sheet_settings"),
+            Modifier
+                .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .testTag("sheet_settings"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(

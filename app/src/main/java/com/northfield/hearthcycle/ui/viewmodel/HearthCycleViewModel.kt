@@ -393,19 +393,19 @@ class HearthCycleViewModel
                 consumableSpec = scan.consumableSpec,
                 installYear = scan.manufactureYear ?: currentYear,
                 expectedLifespanYears =
-                    when (scan.zone) {
-                        SystemZone.HVAC -> 16
-                        SystemZone.PLUMBING -> 12
-                        SystemZone.EXTERIOR -> 25
-                        SystemZone.SAFETY -> 12
-                    },
+                when (scan.zone) {
+                    SystemZone.HVAC -> 16
+                    SystemZone.PLUMBING -> 12
+                    SystemZone.EXTERIOR -> 25
+                    SystemZone.SAFETY -> 12
+                },
                 replacementCostUsd =
-                    when (scan.zone) {
-                        SystemZone.HVAC -> 5800
-                        SystemZone.PLUMBING -> 2100
-                        SystemZone.EXTERIOR -> 12000
-                        SystemZone.SAFETY -> 1400
-                    },
+                when (scan.zone) {
+                    SystemZone.HVAC -> 5800
+                    SystemZone.PLUMBING -> 2100
+                    SystemZone.EXTERIOR -> 12000
+                    SystemZone.SAFETY -> 1400
+                },
                 warrantyNote = scan.confidenceNote,
             )
             navState.update { it.copy(latestScanResult = null, activeTab = HearthTab.BINDER) }
@@ -488,11 +488,11 @@ class HearthCycleViewModel
             navState.update {
                 it.copy(
                     statusMessage =
-                        if (posted) {
-                            "Posted reminder with Mark Done & Snooze 7d"
-                        } else {
-                            "Enable notification permission to display reminders"
-                        },
+                    if (posted) {
+                        "Posted reminder with Mark Done & Snooze 7d"
+                    } else {
+                        "Enable notification permission to display reminders"
+                    },
                 )
             }
         }

@@ -121,14 +121,14 @@ fun SeasonalAlmanacWheelCard(
                             )
                         },
                         colors =
-                            FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            ),
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
                         modifier =
-                            Modifier
-                                .widthIn(min = 48.dp)
-                                .testTag("btn_season_${season.name.lowercase()}"),
+                        Modifier
+                            .widthIn(min = 48.dp)
+                            .testTag("btn_season_${season.name.lowercase()}"),
                     )
                 }
             }
@@ -156,24 +156,24 @@ private fun SeasonalWheelDial(
     ) {
         Canvas(
             modifier =
-                Modifier
-                    .size(188.dp)
-                    .testTag("canvas_seasonal_wheel")
-                    .pointerInput(selectedSeason) {
-                        detectTapGestures { tap ->
-                            val cx = size.width / 2f
-                            val cy = size.height / 2f
-                            val angleDeg = ((atan2(tap.y - cy, tap.x - cx) * 180.0 / PI) + 360.0) % 360.0
-                            val tappedSeason =
-                                when {
-                                    angleDeg >= 270.0 -> Season.SPRING
-                                    angleDeg < 90.0 -> Season.SUMMER
-                                    angleDeg < 180.0 -> Season.AUTUMN
-                                    else -> Season.WINTER
-                                }
-                            onSelectSeason(tappedSeason)
-                        }
-                    },
+            Modifier
+                .size(188.dp)
+                .testTag("canvas_seasonal_wheel")
+                .pointerInput(selectedSeason) {
+                    detectTapGestures { tap ->
+                        val cx = size.width / 2f
+                        val cy = size.height / 2f
+                        val angleDeg = ((atan2(tap.y - cy, tap.x - cx) * 180.0 / PI) + 360.0) % 360.0
+                        val tappedSeason =
+                            when {
+                                angleDeg >= 270.0 -> Season.SPRING
+                                angleDeg < 90.0 -> Season.SUMMER
+                                angleDeg < 180.0 -> Season.AUTUMN
+                                else -> Season.WINTER
+                            }
+                        onSelectSeason(tappedSeason)
+                    }
+                },
         ) {
             val strokePx = 22.dp.toPx()
             val inset = strokePx / 2f + 6.dp.toPx()
@@ -198,10 +198,10 @@ private fun SeasonalWheelDial(
                     topLeft = topLeft,
                     size = arcSize,
                     style =
-                        Stroke(
-                            width = if (isSelected) strokePx + 5.dp.toPx() else strokePx,
-                            cap = StrokeCap.Round,
-                        ),
+                    Stroke(
+                        width = if (isSelected) strokePx + 5.dp.toPx() else strokePx,
+                        cap = StrokeCap.Round,
+                    ),
                 )
 
                 val count = (seasonTaskCounts[season] ?: 0).coerceIn(0, 5)
@@ -250,10 +250,10 @@ private fun SeasonalWheelDial(
             )
             Text(
                 text =
-                    stringResource(
-                        R.string.season_tasks_remaining,
-                        seasonTaskCounts[selectedSeason] ?: 0,
-                    ),
+                stringResource(
+                    R.string.season_tasks_remaining,
+                    seasonTaskCounts[selectedSeason] ?: 0,
+                ),
                 style = HearthSpecMonoStyle,
                 color = primary,
             )

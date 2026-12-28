@@ -225,12 +225,12 @@ private fun HearthCycleModals(
                     onChangeModal(ActiveModalType.NONE)
                 },
                 onDelete =
-                    editingTask?.let { task ->
-                        {
-                            viewModel.deleteRecord(isTask = true, id = task.id)
-                            onChangeModal(ActiveModalType.NONE)
-                        }
-                    },
+                editingTask?.let { task ->
+                    {
+                        viewModel.deleteRecord(isTask = true, id = task.id)
+                        onChangeModal(ActiveModalType.NONE)
+                    }
+                },
                 onDismiss = { onChangeModal(ActiveModalType.NONE) },
             )
         }
@@ -255,12 +255,12 @@ private fun HearthCycleModals(
                     onChangeModal(ActiveModalType.NONE)
                 },
                 onDelete =
-                    editingSystem?.let { sys ->
-                        {
-                            viewModel.deleteRecord(isTask = false, id = sys.id)
-                            onChangeModal(ActiveModalType.NONE)
-                        }
-                    },
+                editingSystem?.let { sys ->
+                    {
+                        viewModel.deleteRecord(isTask = false, id = sys.id)
+                        onChangeModal(ActiveModalType.NONE)
+                    }
+                },
                 onDismiss = { onChangeModal(ActiveModalType.NONE) },
             )
         }
@@ -345,10 +345,10 @@ private fun AlmanacTopBar(
     Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         Row(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -375,30 +375,30 @@ private fun AlmanacTopBar(
                 label = {
                     Text(
                         text =
-                            if (isPro) {
-                                stringResource(R.string.action_pro_badge)
-                            } else {
-                                stringResource(R.string.action_upgrade)
-                            },
+                        if (isPro) {
+                            stringResource(R.string.action_pro_badge)
+                        } else {
+                            stringResource(R.string.action_upgrade)
+                        },
                         maxLines = 1,
                     )
                 },
                 leadingIcon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
                 colors =
-                    AssistChipDefaults.assistChipColors(
-                        containerColor =
-                            if (isPro) {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.primaryContainer
-                            },
-                        labelColor =
-                            if (isPro) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            },
-                    ),
+                AssistChipDefaults.assistChipColors(
+                    containerColor =
+                    if (isPro) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.primaryContainer
+                    },
+                    labelColor =
+                    if (isPro) {
+                        MaterialTheme.colorScheme.onSecondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    },
+                ),
                 modifier = Modifier.heightIn(min = 48.dp).testTag("btn_pro_badge"),
             )
             IconButton(

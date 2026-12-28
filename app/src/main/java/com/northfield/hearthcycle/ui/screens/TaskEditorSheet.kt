@@ -80,21 +80,21 @@ fun TaskEditorSheet(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("sheet_task_editor"),
+            Modifier
+                .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .testTag("sheet_task_editor"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text =
-                    if (existing == null) {
-                        stringResource(R.string.editor_new_task)
-                    } else {
-                        stringResource(R.string.editor_edit_task)
-                    },
+                if (existing == null) {
+                    stringResource(R.string.editor_new_task)
+                } else {
+                    stringResource(R.string.editor_edit_task)
+                },
                 style = MaterialTheme.typography.titleLarge,
             )
 
@@ -104,9 +104,9 @@ fun TaskEditorSheet(
                 label = { Text(stringResource(R.string.editor_task_title)) },
                 singleLine = true,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("input_task_title"),
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_task_title"),
             )
 
             OutlinedTextField(
@@ -115,9 +115,9 @@ fun TaskEditorSheet(
                 label = { Text(stringResource(R.string.editor_task_spec)) },
                 singleLine = true,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("input_task_spec"),
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_task_spec"),
             )
 
             OutlinedTextField(
@@ -127,9 +127,9 @@ fun TaskEditorSheet(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("input_task_interval"),
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_task_interval"),
             )
 
             FlowRow(
@@ -165,9 +165,9 @@ fun TaskEditorSheet(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp),
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
                 ) {
                     Text(stringResource(R.string.editor_cancel))
                 }
@@ -184,10 +184,10 @@ fun TaskEditorSheet(
                     },
                     enabled = title.isNotBlank(),
                     modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_save_task"),
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_save_task"),
                 ) {
                     Text(stringResource(R.string.editor_save))
                 }

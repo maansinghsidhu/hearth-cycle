@@ -67,9 +67,9 @@ fun ApplianceBinderScreen(
 
     LazyColumn(
         modifier =
-            Modifier
-                .fillMaxSize()
-                .testTag("list_binder"),
+        Modifier
+            .fillMaxSize()
+            .testTag("list_binder"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -88,9 +88,9 @@ fun ApplianceBinderScreen(
                 placeholder = { Text(stringResource(R.string.binder_search_hint)) },
                 singleLine = true,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("input_binder_search"),
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_binder_search"),
             )
         }
 
@@ -98,10 +98,10 @@ fun ApplianceBinderScreen(
             Button(
                 onClick = onOpenScanner,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_scan_nameplate"),
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_scan_nameplate"),
             ) {
                 Icon(Icons.Rounded.CameraAlt, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -118,9 +118,9 @@ fun ApplianceBinderScreen(
                 OutlinedButton(
                     onClick = onExportCsv,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_export_csv"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_export_csv"),
                 ) {
                     Icon(Icons.Rounded.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
@@ -129,9 +129,9 @@ fun ApplianceBinderScreen(
                 OutlinedButton(
                     onClick = onExportJson,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_export_json"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_export_json"),
                 ) {
                     Icon(Icons.Rounded.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
@@ -140,9 +140,9 @@ fun ApplianceBinderScreen(
                 OutlinedButton(
                     onClick = onImportJson,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_import_json"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_import_json"),
                 ) {
                     Icon(Icons.Rounded.Upload, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
@@ -151,9 +151,9 @@ fun ApplianceBinderScreen(
                 OutlinedButton(
                     onClick = onExportPdf,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_export_pdf"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_export_pdf"),
                 ) {
                     Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
@@ -205,9 +205,9 @@ private fun BinderSpecCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .testTag("binder_card_${system.id}"),
+        Modifier
+            .fillMaxWidth()
+            .testTag("binder_card_${system.id}"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
@@ -252,9 +252,9 @@ private fun SpecRow(
 ) {
     Row(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(vertical = 2.dp),
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(

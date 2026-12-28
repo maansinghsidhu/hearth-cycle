@@ -52,9 +52,9 @@ fun SystemsLifespanScreen(
 
     LazyColumn(
         modifier =
-            Modifier
-                .fillMaxSize()
-                .testTag("list_systems"),
+        Modifier
+            .fillMaxSize()
+            .testTag("list_systems"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -79,9 +79,9 @@ fun SystemsLifespanScreen(
                 Button(
                     onClick = onAddSystem,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_add_system"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_add_system"),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
@@ -167,9 +167,9 @@ private fun SystemLifespanCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .testTag("sys_card_${sys.id}"),
+        Modifier
+            .fillMaxWidth()
+            .testTag("sys_card_${sys.id}"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -238,10 +238,10 @@ private fun SystemLifespanCard(
             OutlinedButton(
                 onClick = onLogService,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_log_service_${sys.id}"),
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_log_service_${sys.id}"),
             ) {
                 Icon(Icons.Rounded.Handyman, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
@@ -262,9 +262,9 @@ private fun CapExForecastCard(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .testTag("card_capex_forecast"),
+        Modifier
+            .fillMaxWidth()
+            .testTag("card_capex_forecast"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
@@ -283,9 +283,9 @@ private fun CapExForecastCard(
             items.take(4).forEach { item ->
                 Row(
                     modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 3.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 3.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(

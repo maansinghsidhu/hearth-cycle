@@ -86,12 +86,12 @@ fun SystemEditorSheet(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("sheet_system_editor"),
+            Modifier
+                .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .testTag("sheet_system_editor"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
@@ -222,10 +222,10 @@ private fun SystemEditorButtons(
             onClick = onSave,
             enabled = saveEnabled,
             modifier =
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_save_system"),
+            Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_save_system"),
         ) {
             Text(stringResource(R.string.editor_save))
         }

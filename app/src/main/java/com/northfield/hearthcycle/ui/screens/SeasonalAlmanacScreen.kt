@@ -70,9 +70,9 @@ fun SeasonalAlmanacScreen(
 
     LazyColumn(
         modifier =
-            Modifier
-                .fillMaxSize()
-                .testTag("list_almanac"),
+        Modifier
+            .fillMaxSize()
+            .testTag("list_almanac"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -96,9 +96,9 @@ fun SeasonalAlmanacScreen(
                     onClick = { onSelectZone(null) },
                     label = { Text(stringResource(R.string.zone_all), maxLines = 1) },
                     modifier =
-                        Modifier
-                            .widthIn(min = 48.dp)
-                            .testTag("chip_zone_all"),
+                    Modifier
+                        .widthIn(min = 48.dp)
+                        .testTag("chip_zone_all"),
                 )
                 SystemZone.entries.forEach { zone ->
                     FilterChip(
@@ -106,9 +106,9 @@ fun SeasonalAlmanacScreen(
                         onClick = { onSelectZone(if (state.selectedZone == zone) null else zone) },
                         label = { Text(zoneLabel(zone), maxLines = 1) },
                         modifier =
-                            Modifier
-                                .widthIn(min = 48.dp)
-                                .testTag("chip_zone_${zone.name.lowercase()}"),
+                        Modifier
+                            .widthIn(min = 48.dp)
+                            .testTag("chip_zone_${zone.name.lowercase()}"),
                     )
                 }
             }
@@ -122,9 +122,9 @@ fun SeasonalAlmanacScreen(
                 Button(
                     onClick = onAddTask,
                     modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_add_task"),
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_add_task"),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
@@ -197,9 +197,9 @@ private fun TaskAlmanacCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .testTag("task_card_${task.id}"),
+        Modifier
+            .fillMaxWidth()
+            .testTag("task_card_${task.id}"),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -259,15 +259,15 @@ private fun TaskAlmanacCard(
                         onComplete()
                     },
                     colors =
-                        ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondary,
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
-                        ),
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary,
+                    ),
                     modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_done_${task.id}"),
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_done_${task.id}"),
                 ) {
                     Icon(Icons.Rounded.CheckCircle, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
@@ -277,10 +277,10 @@ private fun TaskAlmanacCard(
                 OutlinedButton(
                     onClick = onSnooze,
                     modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_snooze_${task.id}"),
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_snooze_${task.id}"),
                 ) {
                     Icon(Icons.Rounded.Schedule, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))

@@ -61,11 +61,11 @@ class HearthCycleWidget : GlanceAppWidget() {
     ) {
         Column(
             modifier =
-                GlanceModifier
-                    .fillMaxSize()
-                    .background(GlanceTheme.colors.surface)
-                    .padding(14.dp)
-                    .clickable(actionStartActivity<MainActivity>()),
+            GlanceModifier
+                .fillMaxSize()
+                .background(GlanceTheme.colors.surface)
+                .padding(14.dp)
+                .clickable(actionStartActivity<MainActivity>()),
         ) {
             Row(
                 modifier = GlanceModifier.fillMaxWidth(),
@@ -74,21 +74,21 @@ class HearthCycleWidget : GlanceAppWidget() {
                 Text(
                     text = context.getString(R.string.app_name),
                     style =
-                        TextStyle(
-                            color = GlanceTheme.colors.primary,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                        ),
+                    TextStyle(
+                        color = GlanceTheme.colors.primary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Text(
                     text = context.getString(R.string.nav_almanac),
                     style =
-                        TextStyle(
-                            color = GlanceTheme.colors.secondary,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                        ),
+                    TextStyle(
+                        color = GlanceTheme.colors.secondary,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                    ),
                 )
             }
             Spacer(modifier = GlanceModifier.height(8.dp))
@@ -113,22 +113,22 @@ class HearthCycleWidget : GlanceAppWidget() {
                         Text(
                             text = "• ${task.title}",
                             style =
-                                TextStyle(
-                                    color = GlanceTheme.colors.onSurface,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Medium,
-                                ),
+                            TextStyle(
+                                color = GlanceTheme.colors.onSurface,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                            ),
                             maxLines = 1,
                             modifier = GlanceModifier.defaultWeight(),
                         )
                         Text(
                             text = dueText,
                             style =
-                                TextStyle(
-                                    color = GlanceTheme.colors.primary,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                ),
+                            TextStyle(
+                                color = GlanceTheme.colors.primary,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            ),
                         )
                     }
                 }

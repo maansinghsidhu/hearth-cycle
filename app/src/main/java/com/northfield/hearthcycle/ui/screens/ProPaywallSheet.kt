@@ -58,12 +58,12 @@ fun ProPaywallSheet(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { testTagsAsResourceId = true }
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .testTag("sheet_pro_paywall"),
+            Modifier
+                .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .testTag("sheet_pro_paywall"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
@@ -125,21 +125,21 @@ fun ProPaywallSheet(
                         onClick = { selectedProductId = plan.productId },
                         shape = MaterialTheme.shapes.medium,
                         color =
-                            if (selected) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
-                            },
+                        if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
                         border =
-                            if (selected) {
-                                BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                            } else {
-                                null
-                            },
+                        if (selected) {
+                            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                        } else {
+                            null
+                        },
                         modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .testTag("plan_${plan.productId}"),
+                        Modifier
+                            .fillMaxWidth()
+                            .testTag("plan_${plan.productId}"),
                     ) {
                         Row(
                             modifier = Modifier.padding(14.dp),
@@ -170,10 +170,10 @@ fun ProPaywallSheet(
                 Button(
                     onClick = { onPurchase(selectedProductId) },
                     modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_paywall_subscribe"),
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_paywall_subscribe"),
                 ) {
                     Text(stringResource(R.string.paywall_cta_subscribe))
                 }
@@ -181,10 +181,10 @@ fun ProPaywallSheet(
                 OutlinedButton(
                     onClick = onRestore,
                     modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_paywall_restore"),
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_paywall_restore"),
                 ) {
                     Text(stringResource(R.string.paywall_restore))
                 }

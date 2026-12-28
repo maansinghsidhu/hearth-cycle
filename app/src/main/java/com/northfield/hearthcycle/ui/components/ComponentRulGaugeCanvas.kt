@@ -39,9 +39,9 @@ fun ComponentRulGaugeCanvas(
 
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(18.dp),
+        modifier
+            .fillMaxWidth()
+            .height(18.dp),
     ) {
         val barHeight = 10.dp.toPx()
         val topY = (size.height - barHeight) / 2f
