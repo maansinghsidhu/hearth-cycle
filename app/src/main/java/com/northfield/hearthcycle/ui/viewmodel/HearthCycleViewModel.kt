@@ -116,12 +116,9 @@ class HearthCycleViewModel @JvmOverloads constructor(
         ) { values ->
             val nav = values[0] as LocalNavState
             val prefs = values[1] as UserPreferences
-            @Suppress("UNCHECKED_CAST")
-            val properties = values[2] as List<PropertyProfile>
-            @Suppress("UNCHECKED_CAST")
-            val allSystems = values[3] as List<HomeSystem>
-            @Suppress("UNCHECKED_CAST")
-            val allTasks = values[4] as List<MaintenanceTask>
+            val properties = (values[2] as? List<*>)?.filterIsInstance<PropertyProfile>().orEmpty()
+            val allSystems = (values[3] as? List<*>)?.filterIsInstance<HomeSystem>().orEmpty()
+            val allTasks = (values[4] as? List<*>)?.filterIsInstance<MaintenanceTask>().orEmpty()
             val billing = values[5] as BillingUiState
 
             val resolvedPropertyId =
